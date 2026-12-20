@@ -20,7 +20,9 @@ signal energy_changed()
 
 @export_category("Stats")
 @export var base_max_health := 100
-@export var base_max_energy := 6
+@export var base_max_energy := 10
+## Energy each Battler starts combat with. Capped at [member max_energy].
+@export var starting_energy := 3
 @export var base_attack := 10:
 	set(value):
 		base_attack = value
@@ -71,6 +73,11 @@ var energy := 0:
 var _modifiers := {}
 var _multipliers := {}
 
+# Temporary modifiers granted by BattlerActions (e.g. the Defend action's defense bonus), each
+# counting down the number of rounds left before it expires. Entries are dictionaries with
+# "stat", "id" and "rounds" keys.
+var _timed_modifiers: Array[Dictionary] = []
+
 
 func _init() -> void:
 	for prop_name in MODIFIABLE_STATS:
@@ -79,7 +86,12 @@ func _init() -> void:
 
 
 func initialize() -> void:
+	# Derived stats are initialized from the base values' defaults, which may predate values
+	# assigned by a BattlerStats resource loaded from disk. Re-sync the energy stats here, then
+	# give the Battler its starting energy.
+	max_energy = base_max_energy
 	health = max_health
+	energy = starting_energy
 
 
 ## Adds a modifier that affects the stat with the given `stat_name` and returns its unique id.
@@ -93,6 +105,26 @@ func add_modifier(stat_name: String, value: int) -> int:
 	# Returning the id allows the caller to bind it to a signal. For instance
 	# with equpment, to call `remove_modifier()` upon removing the equipment.
 	return id
+
+
+## Adds a modifier that automatically expires after the given number of combat rounds.
+## Returns the modifier's unique id (see [method add_modifier]).
+func add_timed_modifier(stat_name: String, value: int, rounds: int) -> int:
+	var id := add_modifier(stat_name, value)
+	_timed_modifiers.append({"stat": stat_name, "id": id, "rounds": rounds})
+	return id
+
+
+## Counts down all timed modifiers by one round, removing any that have expired.
+## Should be called once at the start of every combat round (see Combat.next_round).
+func tick_round() -> void:
+	# Iterate backwards so removals do not shift the indices of entries we have yet to visit.
+	for index in range(_timed_modifiers.size() - 1, -1, -1):
+		var entry: Dictionary = _timed_modifiers[index]
+		entry["rounds"] = entry["rounds"] - 1
+		if entry["rounds"] <= 0:
+			remove_modifier(entry["stat"], entry["id"])
+			_timed_modifiers.remove_at(index)
 
 
 ## Adds a multiplier that affects the stat with the given `stat_name` and returns its unique id.

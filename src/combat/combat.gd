@@ -29,6 +29,9 @@ class_name Combat extends CanvasLayer
 ## a turn to act.
 var round_count: int = 0
 
+## Energy restored to each living Battler at the start of every round after the first.
+const ENERGY_REGEN_PER_ROUND: = 2
+
 # Keep track of what music track was playing previously, and return to it once combat has finished.
 var _previous_music_track: AudioStream = null
 
@@ -89,6 +92,14 @@ func setup(arena: PackedScene) -> void:
 # Moves combat to the next round. At the beginning of the round, all Battlers will choose an action.
 func next_round() -> void:
 	round_count += 1
+	
+	# At the start of every round after the first, living Battlers regenerate energy and count
+	# down their temporary stat modifiers (such as the defense bonus from the Defend action).
+	# The first round is skipped so Battlers begin combat with their starting energy only.
+	if round_count > 1:
+		for battler in _battler_roster.find_live_battlers(_battler_roster.get_battlers()):
+			battler.stats.energy += ENERGY_REGEN_PER_ROUND
+			battler.stats.tick_round()
 	
 	# First of all, let enemy (necessarily AI) battlers pick their actions.
 	for battler in _battler_roster.find_live_battlers(_battler_roster.get_enemy_battlers()):
