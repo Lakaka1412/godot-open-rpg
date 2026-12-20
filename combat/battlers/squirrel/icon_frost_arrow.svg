@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 64 64">
+  <title>Mũi Tên Băng</title>
+  <!-- Ice arrow shaft and head -->
+  <path d="M13 51 48 16" fill="none" stroke="#d9f6ff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M13 51 48 16" fill="none" stroke="#238aba" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M39 12h14v14L42 19Z" fill="#75d5f2" stroke="#17465e" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m44 15 7 7" fill="none" stroke="#e9fbff" stroke-width="2" stroke-linecap="round"/>
+  <!-- Fletching -->
+  <path d="m18 43-8-1 5 7M23 38l-1-8 7 5" fill="#75d5f2" stroke="#17465e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snowflake -->
+  <g fill="none" stroke="#75d5f2" stroke-width="2.5" stroke-linecap="round">
+    <path d="M14 8v14M7 15h14M9 10l10 10M19 10 9 20"/>
+    <path d="m14 8-3 3m3-3 3 3M14 22l-3-3m3 3 3-3M7 15l3-3m-3 3 3 3M21 15l-3-3m3 3-3 3"/>
+  </g>
+</svg>

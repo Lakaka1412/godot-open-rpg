@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RangedBattlerAction" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://do6i1t56x1km0" path="res://src/combat/actions/battler_action_projectile.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://combat/battlers/squirrel/icon_frost_arrow.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+icon = ExtResource("2_icon")
+name = "Mũi Tên Băng"
+description = "Gây 35 sát thương Băng và giảm 50% speed của mục tiêu trong 1 round."
+target_scope = 1
+targets_enemies = true
+element = 5
+energy_cost = 3
+hit_chance = 100.0
+base_damage = 35
+modified_stats = Array[String](["speed"])
+multiplier = -0.5
+duration_rounds = 1

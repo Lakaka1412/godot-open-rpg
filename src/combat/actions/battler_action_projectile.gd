@@ -9,6 +9,14 @@ class_name RangedBattlerAction extends BattlerAction
 @export var hit_chance := 100.0
 @export var base_damage := 50
 
+@export_group("On-hit stat modifiers")
+## Stats modified on each target that is successfully hit.
+@export var modified_stats: Array[String] = []
+## The fractional amount added to each stat's multiplier. For example, -0.5 reduces it by 50%.
+@export var multiplier := 0.0
+## If greater than zero, the multipliers expire after this many combat rounds.
+@export var duration_rounds := 0
+
 
 func execute() -> void:
 	assert(not cached_targets.is_empty(), "A ranged attack action requires a target.")
@@ -32,7 +40,13 @@ func execute() -> void:
 	await source.get_tree().create_timer(0.1).timeout
 	for target in cached_targets:
 		var hit := BattlerHit.new(base_damage, hit_chance, element)
-		target.take_hit(hit)
+		var hit_connected := target.take_hit(hit)
+		if hit_connected:
+			for stat_name in modified_stats:
+				if duration_rounds > 0:
+					target.stats.add_timed_multiplier(stat_name, multiplier, duration_rounds)
+				else:
+					target.stats.add_multiplier(stat_name, multiplier)
 		await source.get_tree().create_timer(0.1).timeout
 	
 	await source.get_tree().create_timer(0.4).timeout
