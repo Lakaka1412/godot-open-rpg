@@ -190,8 +190,11 @@ func act() -> void:
 
 func take_hit(hit: BattlerHit) -> void:
 	if hit.is_successful():
-		hit_received.emit(hit.damage)
-		stats.health -= hit.damage
+		# The raw hit damage is modified by this battler's elemental affinity and defense before
+		# being applied to its health.
+		var final_damage: = hit.calculate_damage(stats)
+		hit_received.emit(final_damage)
+		stats.health -= final_damage
 	else:
 		hit_missed.emit()
 

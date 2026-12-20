@@ -39,7 +39,7 @@ func execute() -> void:
 		# 90% of the action's base to_hit chance.
 		var to_hit: = hit_chance * (source.stats.hit_chance / 100.0)
 		
-		var hit: = BattlerHit.new(damage_dealt, to_hit)
+		var hit: = BattlerHit.new(damage_dealt, to_hit, element)
 		target.take_hit(hit)
 		await source.get_tree().create_timer(0.1).timeout
 	
