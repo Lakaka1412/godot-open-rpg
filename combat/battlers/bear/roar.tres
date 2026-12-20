@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="StatsBattlerAction" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://lq2mfixji1w5" path="res://src/combat/actions/battler_action_modify_stats.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://combat/battlers/bear/icon_roar.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+icon = ExtResource("2_icon")
+name = "Gầm Thét"
+description = "Giảm 30% attack và speed của toàn bộ kẻ địch trong 2 round."
+target_scope = 2
+targets_enemies = true
+energy_cost = 3
+modified_stats = Array[String](["attack", "speed"])
+modifier_type = 1
+multiplier = -0.3
+duration_rounds = 2

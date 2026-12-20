@@ -73,9 +73,9 @@ var energy := 0:
 var _modifiers := {}
 var _multipliers := {}
 
-# Temporary modifiers granted by BattlerActions (e.g. the Defend action's defense bonus), each
-# counting down the number of rounds left before it expires. Entries are dictionaries with
-# "stat", "id" and "rounds" keys.
+# Temporary modifiers and multipliers granted by BattlerActions (e.g. the Defend action's defense
+# bonus), each counting down the number of rounds left before it expires. Entries are dictionaries
+# with "stat", "id", "rounds" and "is_multiplier" keys.
 var _timed_modifiers: Array[Dictionary] = []
 
 
@@ -111,11 +111,23 @@ func add_modifier(stat_name: String, value: int) -> int:
 ## Returns the modifier's unique id (see [method add_modifier]).
 func add_timed_modifier(stat_name: String, value: int, rounds: int) -> int:
 	var id := add_modifier(stat_name, value)
-	_timed_modifiers.append({"stat": stat_name, "id": id, "rounds": rounds})
+	_timed_modifiers.append({
+		"stat": stat_name, "id": id, "rounds": rounds, "is_multiplier": false
+	})
 	return id
 
 
-## Counts down all timed modifiers by one round, removing any that have expired.
+## Adds a multiplier that automatically expires after the given number of combat rounds.
+## Returns the multiplier's unique id (see [method add_multiplier]).
+func add_timed_multiplier(stat_name: String, value: float, rounds: int) -> int:
+	var id := add_multiplier(stat_name, value)
+	_timed_modifiers.append({
+		"stat": stat_name, "id": id, "rounds": rounds, "is_multiplier": true
+	})
+	return id
+
+
+## Counts down all timed modifiers and multipliers by one round, removing any that have expired.
 ## Should be called once at the start of every combat round (see Combat.next_round).
 func tick_round() -> void:
 	# Iterate backwards so removals do not shift the indices of entries we have yet to visit.
@@ -123,7 +135,10 @@ func tick_round() -> void:
 		var entry: Dictionary = _timed_modifiers[index]
 		entry["rounds"] = entry["rounds"] - 1
 		if entry["rounds"] <= 0:
-			remove_modifier(entry["stat"], entry["id"])
+			if entry["is_multiplier"]:
+				remove_multiplier(entry["stat"], entry["id"])
+			else:
+				remove_modifier(entry["stat"], entry["id"])
 			_timed_modifiers.remove_at(index)
 
 

@@ -188,15 +188,17 @@ func act() -> void:
 	turn_finished.emit.call_deferred()
 
 
-func take_hit(hit: BattlerHit) -> void:
-	if hit.is_successful():
-		# The raw hit damage is modified by this battler's elemental affinity and defense before
-		# being applied to its health.
-		var final_damage := hit.calculate_damage(stats)
-		hit_received.emit(final_damage)
-		stats.health -= final_damage
-	else:
+## Applies a hit and returns whether it connected. The raw hit damage is modified by this
+## battler's elemental affinity and defense before being applied to its health.
+func take_hit(hit: BattlerHit) -> bool:
+	if not hit.is_successful():
 		hit_missed.emit()
+		return false
+
+	var final_damage := hit.calculate_damage(stats)
+	hit_received.emit(final_damage)
+	stats.health -= final_damage
+	return true
 
 
 # Iteratively search this node's parents for the BattlerRoster. Battler's must be descendants of the

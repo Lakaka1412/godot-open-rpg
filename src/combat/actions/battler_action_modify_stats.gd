@@ -2,12 +2,20 @@
 # attack or temporarily raising defense.
 class_name StatsBattlerAction extends BattlerAction
 
+enum ModifierType { ADDITIVE, MULTIPLICATIVE }
+
 const JUMP_DISTANCE := 250.0
 
-## The stats modified on each target. Each one receives [member added_value].
+## The stats modified on each target.
 @export var modified_stats: Array[String] = ["attack", "hit_chance"]
-## The amount added to each of [member modified_stats].
+## Whether to add a flat value or a fractional multiplier to each modified stat.
+@export var modifier_type := ModifierType.ADDITIVE
+## The amount added to each of [member modified_stats] in [enum ModifierType.ADDITIVE] mode.
+## Negative values reduce the stat.
 @export var added_value := 10
+## The fractional amount added to each stat's multiplier in
+## [enum ModifierType.MULTIPLICATIVE] mode. For example, -0.3 reduces the stat by 30%.
+@export var multiplier := 0.0
 ## If greater than zero, the modifiers expire after this many combat rounds.
 @export var duration_rounds := 0
 ## Energy restored to each target after the modifiers are applied.
@@ -35,7 +43,12 @@ func execute() -> void:
 	await source.get_tree().create_timer(0.1).timeout
 	for target in cached_targets:
 		for stat_name in modified_stats:
-			if duration_rounds > 0:
+			if modifier_type == ModifierType.MULTIPLICATIVE:
+				if duration_rounds > 0:
+					target.stats.add_timed_multiplier(stat_name, multiplier, duration_rounds)
+				else:
+					target.stats.add_multiplier(stat_name, multiplier)
+			elif duration_rounds > 0:
 				target.stats.add_timed_modifier(stat_name, added_value, duration_rounds)
 			else:
 				target.stats.add_modifier(stat_name, added_value)

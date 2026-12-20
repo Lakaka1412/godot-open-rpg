@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://bq6b26pctmol4"]
+[gd_scene load_steps=26 format=3 uid="uid://bq6b26pctmol4"]
 
 [ext_resource type="PackedScene" uid="uid://b3ciqydkjnkkx" path="res://src/combat/combat_arena.tscn" id="1_tqh6v"]
 [ext_resource type="Texture2D" uid="uid://w55nt3s833tb" path="res://combat/arenas/steppes.png" id="2_5pnp5"]
@@ -23,6 +23,8 @@
 [ext_resource type="Resource" path="res://combat/battlers/squirrel/fireball.tres" id="19_hoacau"]
 [ext_resource type="Resource" path="res://combat/battlers/bear/defend.tres" id="20_phongthu"]
 [ext_resource type="Resource" path="res://combat/battlers/tu_luc.tres" id="21_tuluc"]
+[ext_resource type="Resource" path="res://combat/battlers/bear/roar.tres" id="22_roar"]
+[ext_resource type="Resource" path="res://combat/battlers/squirrel/frost_arrow.tres" id="23_frost"]
 
 [node name="TestCombatArena" instance=ExtResource("1_tqh6v")]
 music = ExtResource("2_gvpi1")
@@ -52,7 +54,7 @@ metadata/_edit_group_ = true
 position = Vector2(1370, 738)
 script = ExtResource("6_q0bkx")
 stats = ExtResource("5_dbmw8")
-actions = Array[ExtResource("7_7p3qq")]([ExtResource("13_232fw"), ExtResource("14_lvnc8"), ExtResource("20_phongthu"), ExtResource("21_tuluc")])
+actions = Array[ExtResource("7_7p3qq")]([ExtResource("13_232fw"), ExtResource("14_lvnc8"), ExtResource("20_phongthu"), ExtResource("21_tuluc"), ExtResource("22_roar")])
 battler_anim_scene = ExtResource("9_jq0mb")
 is_player = true
 metadata/_edit_group_ = true
@@ -61,7 +63,7 @@ metadata/_edit_group_ = true
 position = Vector2(1243, 906)
 script = ExtResource("6_q0bkx")
 stats = ExtResource("5_ejdro")
-actions = Array[ExtResource("7_7p3qq")]([ExtResource("17_r76vx"), ExtResource("18_fxlpy"), ExtResource("19_hoacau"), ExtResource("21_tuluc")])
+actions = Array[ExtResource("7_7p3qq")]([ExtResource("17_r76vx"), ExtResource("18_fxlpy"), ExtResource("19_hoacau"), ExtResource("21_tuluc"), ExtResource("23_frost")])
 battler_anim_scene = ExtResource("6_758fa")
 is_player = true
 metadata/_edit_group_ = true
