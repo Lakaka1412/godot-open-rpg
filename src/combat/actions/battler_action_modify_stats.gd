@@ -1,15 +1,21 @@
-# A sample [BattlerAction] implementation that simulates a ranged attack, such as a fireball.
+# A sample [BattlerAction] implementation that modifies stats on its target(s), such as buffing
+# attack or temporarily raising defense.
 class_name StatsBattlerAction extends BattlerAction
 
 const JUMP_DISTANCE: = 250.0
 
-## A to-hit modifier for this attack that will be influenced by the target Battler's
-## [member BattlerStats.evasion].
+## The stats modified on each target. Each one receives [member added_value].
+@export var modified_stats: Array[String] = ["attack", "hit_chance"]
+## The amount added to each of [member modified_stats].
 @export var added_value: = 10
+## If greater than zero, the modifiers expire after this many combat rounds.
+@export var duration_rounds: = 0
+## Energy restored to each target after the modifiers are applied.
+@export var energy_restored: = 0
 
 
 func execute() -> void:
-	assert(not cached_targets.is_empty(), "A ranged attack action requires a target.")
+	assert(not cached_targets.is_empty(), "A stats action requires a target.")
 	
 	await source.get_tree().create_timer(0.1).timeout
 
@@ -24,12 +30,16 @@ func execute() -> void:
 	tween.tween_property(source, "position", origin, 0.15)
 	await tween.finished
 
-	# No attack animations yet, so wait for a short delay and then apply damage to the target.
-	# Normally we would wait for an attack animation's "triggered" signal and then spawn a
-	# projectile, waiting for impact.
+	# Apply the stat modifications to every target. Temporary modifiers are registered so they
+	# can be removed automatically once their duration has elapsed (see BattlerStats.tick_round).
 	await source.get_tree().create_timer(0.1).timeout
 	for target in cached_targets:
-		target.stats.add_modifier("attack", added_value)
-		target.stats.add_modifier("hit_chance", added_value)
-	
+		for stat_name in modified_stats:
+			if duration_rounds > 0:
+				target.stats.add_timed_modifier(stat_name, added_value, duration_rounds)
+			else:
+				target.stats.add_modifier(stat_name, added_value)
+		if energy_restored > 0:
+			target.stats.energy += energy_restored
+
 	await source.get_tree().create_timer(0.1).timeout
