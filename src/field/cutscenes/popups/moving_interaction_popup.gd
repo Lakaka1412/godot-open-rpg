@@ -7,7 +7,7 @@
 ## MovingInteractionPopups sync their position to that of the gamepiece's graphical representation.
 extends InteractionPopup
 
-@onready var _gp: = get_parent() as Gamepiece
+@onready var _gp := get_parent() as Gamepiece
 
 
 func _ready() -> void:

@@ -30,16 +30,16 @@ class_name Combat extends CanvasLayer
 var round_count: int = 0
 
 ## Energy restored to each living Battler at the start of every round after the first.
-const ENERGY_REGEN_PER_ROUND: = 2
+const ENERGY_REGEN_PER_ROUND := 2
 
 # Keep track of what music track was playing previously, and return to it once combat has finished.
 var _previous_music_track: AudioStream = null
 
 # A reference to 
 @onready var _battler_roster: BattlerRoster
-@onready var _combat_container: = $CenterContainer as CenterContainer
-@onready var _transition_delay_timer: = $UI/TransitionDelay as Timer
-@onready var _ui: = $UI as UICombat
+@onready var _combat_container := $CenterContainer as CenterContainer
+@onready var _transition_delay_timer := $UI/TransitionDelay as Timer
+@onready var _ui := $UI as UICombat
 
 
 func _ready() -> void:
@@ -121,8 +121,8 @@ func next_round() -> void:
 # calls _next_turn to move into the second phase.
 func _select_next_player_action() -> void:
 	# Find any remaining player Battlers that need an action selected.
-	var player_battlers: = _battler_roster.get_player_battlers()
-	var remaining_battlers: = _battler_roster.find_battlers_needing_actions(player_battlers)
+	var player_battlers := _battler_roster.get_player_battlers()
+	var remaining_battlers := _battler_roster.find_battlers_needing_actions(player_battlers)
 	
 	# If there are no player Battlers needing actions, move on to the second phase of a round:
 	# taking action!
@@ -144,8 +144,8 @@ func _select_next_player_action() -> void:
 			# UIActionMenu). If so, the player wishes to reissue orders for the previous Battler.
 			# If there IS a previous Battler, remove its cached action.
 			if battler.cached_action == null:
-				var battlers: = _battler_roster.get_player_battlers()
-				var index: = battlers.find(battler)
+				var battlers := _battler_roster.get_player_battlers()
+				var index := battlers.find(battler)
 				if index > 0:
 					var previous_battler: Battler = battlers[index-1]
 					previous_battler.cached_action = null
@@ -174,7 +174,7 @@ func _play_next_action() -> void:
 
 	# Check for an active Battler. If neither side has lost yet there are no active actors, it's
 	# time to start the next round.
-	var next_actor: = _get_next_actor()
+	var next_actor := _get_next_actor()
 	if next_actor == null:
 		next_round()
 		return
@@ -188,8 +188,8 @@ func _play_next_action() -> void:
 
 
 func _get_next_actor() -> Battler:
-	var battlers: = _battler_roster.get_battlers()
-	var ready_to_act_battlers: = _battler_roster.find_ready_to_act_battlers(battlers)
+	var battlers := _battler_roster.get_battlers()
+	var ready_to_act_battlers := _battler_roster.find_ready_to_act_battlers(battlers)
 	if ready_to_act_battlers.is_empty():
 		return null
 	
@@ -226,7 +226,7 @@ func _on_combat_finished(is_player_victory: bool) -> void:
 
 ## Displays a series of dialogue bubbles using Dialogic with information about the combat's outcome.
 func _display_combat_results_dialog(is_player_victory: bool):
-	var player_party_leader_name: = _battler_roster.get_player_battlers()[0].name
+	var player_party_leader_name := _battler_roster.get_player_battlers()[0].name
 
 	var timeline_events: Array[String]
 	if is_player_victory:

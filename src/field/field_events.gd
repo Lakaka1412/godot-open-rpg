@@ -3,7 +3,7 @@ extends Node
 
 ## Set this object's process priority to a very high number.
 ## We want the Field Event manager's _process method to run after all Gamepieces and Controllers.
-const PROCESS_PRIORITY: = 99999999
+const PROCESS_PRIORITY := 99999999
 
 ## Emitted when the cursor moves to a new position on the field gameboard.
 @warning_ignore("unused_signal")

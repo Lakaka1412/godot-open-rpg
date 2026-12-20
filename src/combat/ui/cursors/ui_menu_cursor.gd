@@ -2,12 +2,12 @@
 class_name UIMenuCursor extends Marker2D
 
 ## The time taken to move the cursor from one menu entry to the next.
-const SLIDE_TIME: = 0.1
+const SLIDE_TIME := 0.1
 
 # The tween used to move the cursor between menu entries.
 var _slide_tween: Tween = null
 
-@onready var _anim: = $AnimationPlayer as AnimationPlayer
+@onready var _anim := $AnimationPlayer as AnimationPlayer
 
 
 func _ready() -> void:

@@ -65,11 +65,11 @@ func are_battlers_defeated(battlers: Array[Battler]) -> bool:
 
 
 func _to_string() -> String:
-	var battlers: = get_battlers()
+	var battlers := get_battlers()
 	battlers.sort_custom(Battler.sort)
 
-	#var msg: = "\n%s (CombatTurnQueue) - round %d" % [name, round_count]
-	var msg: = "\n%s - BattlerRoster" % name
+	#var msg := "\n%s (CombatTurnQueue) - round %d" % [name, round_count]
+	var msg := "\n%s - BattlerRoster" % name
 	for battler in battlers:
 		msg += "\n\t" + battler.to_string()
 	return msg

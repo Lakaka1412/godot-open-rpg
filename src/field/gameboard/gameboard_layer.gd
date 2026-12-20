@@ -17,7 +17,7 @@ class_name GameboardLayer extends TileMapLayer
 signal cells_changed(cleared_cells: Array[Vector2i], blocked_cells: Array[Vector2i])
 
 ## The group name of all [GameboardLayer] that will be checked for blocked/walkable cells.
-const GROUP: = "GameboardTileMapLayers"
+const GROUP := "GameboardTileMapLayers"
 
 ## The name of the "custom data layer" that determines whether or not a cell is blocked/walkable.
 ## The returned value will be a boolean reflecting if a cell is blocked or not. Fetches the value
@@ -25,11 +25,11 @@ const GROUP: = "GameboardTileMapLayers"
 ##
 ## If the data layer is not present in the [Tileset], then all cells in this [TileMapLayer] will,
 ## by default, block movement.
-const BLOCKED_CELL_DATA_LAYER: = "IsCellBlocked"
+const BLOCKED_CELL_DATA_LAYER := "IsCellBlocked"
 
 # A false value will cause is_cell_clear to always return true. This is used to flag when the
 # TileMapLayers is being cleaned up an should no longer affect the pathfinder.
-var _affects_collision: = true
+var _affects_collision := true
 
 
 func _ready() -> void:
@@ -52,9 +52,9 @@ func is_cell_clear(coord: Vector2i) -> bool:
 	if not _affects_collision:
 		return true
 
-	var tile_data: = get_cell_tile_data(coord)
+	var tile_data := get_cell_tile_data(coord)
 	if tile_data:
-		var is_cell_blocked: = tile_data.get_custom_data(BLOCKED_CELL_DATA_LAYER) as bool
+		var is_cell_blocked := tile_data.get_custom_data(BLOCKED_CELL_DATA_LAYER) as bool
 		return not is_cell_blocked
 
 	# If the above conditions have not been met, the cell is blocked.

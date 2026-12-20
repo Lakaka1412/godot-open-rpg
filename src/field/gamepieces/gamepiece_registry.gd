@@ -47,7 +47,7 @@ func move_gamepiece(gp: Gamepiece, new_cell: Vector2i) -> bool:
 		print("Cell %s is already occupied, cannot move gamepiece '%s'!" % [str(new_cell), gp.name])
 		return false
 
-	var old_cell: = get_cell(gp)
+	var old_cell := get_cell(gp)
 	if old_cell == new_cell:
 		return false
 
@@ -75,7 +75,7 @@ func get_gamepiece_by_name(gp_name: String) -> Gamepiece:
 func get_cell(gp: Gamepiece) -> Vector2i:
 	# Don't look up null gamepieces (i.e. blocked cells).
 	if gp:
-		var cell: = _gamepieces.find_key(gp) as Vector2i
+		var cell := _gamepieces.find_key(gp) as Vector2i
 		if _gamepieces.has(cell):
 			return cell
 	return Gameboard.INVALID_CELL
@@ -101,7 +101,7 @@ func _on_gamepiece_tree_exiting(gp: Gamepiece) -> void:
 
 
 func _to_string() -> String:
-	var msg: = "\nGamepieceRegistry:"
+	var msg := "\nGamepieceRegistry:"
 	for entry in _gamepieces:
 		msg += ("\n%s %s" % [entry, str(_gamepieces[entry])])
 	return msg

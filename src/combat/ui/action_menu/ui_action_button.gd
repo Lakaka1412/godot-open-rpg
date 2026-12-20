@@ -15,8 +15,8 @@ var action: BattlerAction:
 		await get_tree().process_frame
 		custom_minimum_size = $MarginContainer.size
 
-@onready var _icon: = $MarginContainer/Items/Icon
-@onready var _name_label: = $MarginContainer/Items/Name
+@onready var _icon := $MarginContainer/Items/Icon
+@onready var _name_label := $MarginContainer/Items/Name
 
 
 func _ready() -> void:

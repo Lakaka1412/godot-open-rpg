@@ -3,12 +3,12 @@
 ## Please see UIInventory for additional information.
 class_name UIInventoryItem extends TextureRect
 
-var ID: = Inventory.ItemTypes.KEY
+var ID := Inventory.ItemTypes.KEY
 
-var count: = 0:
+var count := 0:
 	set = set_count
 
-@onready var _count_label: = $Count as Label
+@onready var _count_label := $Count as Label
 
 
 func set_count(value: int) -> void:

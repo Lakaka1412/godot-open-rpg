@@ -18,7 +18,7 @@ class_name AreaTransition extends Trigger
 @export var new_music: AudioStream
 
 # The blackout timer is used to wait between fade-out and fade-in. No delay looks odd.
-@onready var _blackout_timer: = $BlackoutTimer as Timer
+@onready var _blackout_timer := $BlackoutTimer as Timer
 
 
 func _ready() -> void:
@@ -47,7 +47,7 @@ func _on_area_entered(area: Area2D) -> void:
 	await Transition.finished
 	
 	# Move the gamepiece to it's new position and update the camera immediately.
-	var gamepiece: = area.owner as Gamepiece
+	var gamepiece := area.owner as Gamepiece
 	if gamepiece:
 		gamepiece.stop()
 		gamepiece.position = arrival_coordinates

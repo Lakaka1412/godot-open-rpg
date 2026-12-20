@@ -6,7 +6,7 @@ extends RefCounted
 enum Points { NORTH, EAST, SOUTH, WEST }
 
 ## The direction corresponding to a cardinal point as a [Vector2i] value. NORTH is Vector2i(0, -1), etc.
-const MAPPINGS: = {
+const MAPPINGS := {
 	Directions.Points.NORTH: Vector2i.UP,
 	Directions.Points.EAST: Vector2i.RIGHT,
 	Directions.Points.SOUTH: Vector2i.DOWN,

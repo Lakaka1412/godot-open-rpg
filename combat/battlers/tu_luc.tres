@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="StatsBattlerAction" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://combat/battlers/bear/icon_shield.svg" id="1_icon"]
+[ext_resource type="Script" uid="uid://lq2mfixji1w5" path="res://src/combat/actions/battler_action_modify_stats.gd" id="2_script"]
+
+[resource]
+script = ExtResource("2_script")
+icon = ExtResource("1_icon")
+name = "Tụ Lực"
+description = "Tụ tập sức mạnh, tăng phòng thủ trong 1 lượt và hồi thêm 2 Energy."
+target_scope = 0
+targets_friendlies = true
+energy_cost = 0
+modified_stats = Array[String](["defense"])
+added_value = 10
+duration_rounds = 1
+energy_restored = 2

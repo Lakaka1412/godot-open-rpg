@@ -9,7 +9,7 @@
 class_name BattlerAnim extends Marker2D
 
 ## Dictates how far the battler moves forwards and backwards at the beginning/end of its turn.
-const MOVE_OFFSET: = 140.0
+const MOVE_OFFSET := 140.0
 
 ## Determines which direction the battler faces on the screen.
 enum Direction { LEFT, RIGHT }
@@ -27,7 +27,7 @@ signal animation_finished(name)
 
 ## Determines which direction the [BattlerAnim] faces. This is generally set by whichever "side"
 ## the battler is on, player or enemy.
-@export var direction: = Direction.RIGHT:
+@export var direction := Direction.RIGHT:
 	set(value):
 		direction = value
 		
@@ -37,15 +37,15 @@ signal animation_finished(name)
 
 ## Determines the time it takes for the [BattlerAnim] to slide forward or backward when its turn
 ## comes up.
-@export var select_move_time: = 0.3
+@export var select_move_time := 0.3
 
 var _move_tween: Tween = null
-var _rest_position: = Vector2.ZERO
+var _rest_position := Vector2.ZERO
 
-@onready var front: = $FrontAnchor as Marker2D
-@onready var top: = $TopAnchor as Marker2D
+@onready var front := $FrontAnchor as Marker2D
+@onready var top := $TopAnchor as Marker2D
 
-@onready var _anim: = $Pivot/AnimationPlayer as AnimationPlayer
+@onready var _anim := $Pivot/AnimationPlayer as AnimationPlayer
 
 
 func _ready() -> void:

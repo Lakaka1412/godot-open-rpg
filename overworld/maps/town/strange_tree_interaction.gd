@@ -2,8 +2,8 @@
 @tool
 extends InteractionTemplateConversation
 
-@onready var _anim: = $AnimationPlayer as AnimationPlayer
-@onready var _popup: = $InteractionPopup as InteractionPopup
+@onready var _anim := $AnimationPlayer as AnimationPlayer
+@onready var _popup := $InteractionPopup as InteractionPopup
 
 
 func _execute() -> void:

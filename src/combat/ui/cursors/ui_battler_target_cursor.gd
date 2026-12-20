@@ -5,7 +5,7 @@ class_name UIBattlerTargetingCursor extends Node2D
 const INVALID_TARGETS: Array[Battler] = []
 
 ## The cursor scene that will be used to denote the active target[s].
-const CURSOR_SCENE: = preload("res://src/combat/ui/cursors/ui_menu_cursor.tscn")
+const CURSOR_SCENE := preload("res://src/combat/ui/cursors/ui_menu_cursor.tscn")
 
 ## Emitted when the player has selected targets.
 ## If the player has pressed 'back' instead, [const INVALID_TARGETS] will be returned.[br][br]
@@ -14,7 +14,7 @@ signal targets_selected(selection: Array[Battler])
 
 ## Whether the cursor should target all [targets], or only one from the array.
 ## This must be set to true or false before setting the [targets] array.
-@export var targets_all: = false
+@export var targets_all := false
 
 ## All possible targets. Generates multiple cursor instances if [targets_all] is true.
 @export var targets: Array[Battler] = []:
@@ -38,7 +38,7 @@ signal targets_selected(selection: Array[Battler])
 				# Add cursors to new targets, syncing the animation time.
 				for battler: Battler in targets:
 					if not battler in _secondary_cursors.keys() and battler != _current_target:
-						var new_cursor: = _create_cursor_over_battler(battler)
+						var new_cursor := _create_cursor_over_battler(battler)
 						if _cursor:
 							new_cursor.advance_animation(_cursor.get_animation_position())
 						_secondary_cursors[battler] = new_cursor
@@ -71,7 +71,7 @@ var _cursor: UIMenuCursor = null
 # state changes.
 # In other words, if targets die or are added while the player is choosing targets, the cursors
 # highlighting the targets will update accordingly.
-var _secondary_cursors: = {}
+var _secondary_cursors := {}
 
 
 func _ready() -> void:
@@ -101,7 +101,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if targets_all:
 			return
 		
-		var direction: = Vector2.ZERO
+		var direction := Vector2.ZERO
 		if event.is_action_released("ui_left"):
 			direction = Vector2.LEFT
 		elif event.is_action_released("ui_right"):
@@ -112,14 +112,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			direction = Vector2.DOWN
 		
 		if not direction.is_equal_approx(Vector2.ZERO):
-			var new_target: = _find_closest_target(direction)
+			var new_target := _find_closest_target(direction)
 			if new_target:
 				_current_target = new_target
 
 
 # Creates the actual cursor object over a given battler, or all battlers if targets_all is true.
 func _create_cursor_over_battler(target: Battler) -> UIMenuCursor:
-	var new_cursor: = CURSOR_SCENE.instantiate() as UIMenuCursor
+	var new_cursor := CURSOR_SCENE.instantiate() as UIMenuCursor
 	add_child(new_cursor)
 	
 	new_cursor.rotation = PI/2
@@ -134,7 +134,7 @@ func _find_closest_target(direction: Vector2) -> Battler:
 		"target must be non-null.")
 	
 	var new_target: Battler = null
-	var distance_to_new_target: = INF
+	var distance_to_new_target := INF
 	
 	# First, we find all targetable battlers in a given direction.
 	var candidates: Array[Battler] = []
@@ -146,14 +146,14 @@ func _find_closest_target(direction: Vector2) -> Battler:
 		# We're going to search within a 90-degree triangle (matching the direction vector +/- 45 
 		# degrees) for battlers. Anything outside is excluded, as it is found in a different
 		# direction.
-		var vector_to_battler: = battler.global_position - _current_target.global_position
+		var vector_to_battler := battler.global_position - _current_target.global_position
 		if abs(direction.angle_to(vector_to_battler)) <= PI/2.0:
 			candidates.append(battler)
 	
 	# Secondly, loop over all candidates and find the one closest to the current battler. 
 	# That is our new target.
 	for battler in candidates:
-		var distance_to_battler: = global_position.distance_to(battler.global_position)
+		var distance_to_battler := global_position.distance_to(battler.global_position)
 		if distance_to_battler < distance_to_new_target:
 			distance_to_new_target = distance_to_battler
 			new_target = battler

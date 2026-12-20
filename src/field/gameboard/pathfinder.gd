@@ -21,18 +21,18 @@ func _init() -> void:
 	# Disable/re-enable occupied cells whenever a gamepiece moves.
 	GamepieceRegistry.gamepiece_moved.connect(
 		func _on_gamepiece_moved(_gp: Gamepiece, new_cell: Vector2i, old_cell: Vector2i) -> void:
-			var new_cell_id: = Gameboard.cell_to_index(new_cell)
+			var new_cell_id := Gameboard.cell_to_index(new_cell)
 			if has_point(new_cell_id):
 				set_point_disabled(new_cell_id, true)
 
-			var old_cell_id: = Gameboard.cell_to_index(old_cell)
+			var old_cell_id := Gameboard.cell_to_index(old_cell)
 			if has_point(old_cell_id):
 				set_point_disabled(old_cell_id, false)
 	)
 
 	GamepieceRegistry.gamepiece_freed.connect(
 		func _on_gamepiece_free(_gp: Gamepiece, coord: Vector2i) -> void:
-			var cell_id: = Gameboard.cell_to_index(coord)
+			var cell_id := Gameboard.cell_to_index(coord)
 			if has_point(cell_id):
 				set_point_disabled(cell_id, false)
 	)
@@ -45,7 +45,7 @@ func has_cell(coord: Vector2i) -> bool:
 
 ## Returns true if the coordinate is found in the Pathfinder and the cell is unoccupied.
 func can_move_to(coord: Vector2i) -> bool:
-	var uid: = Gameboard.cell_to_index(coord)
+	var uid := Gameboard.cell_to_index(coord)
 	return has_point(uid) and not is_point_disabled(uid)
 
 
@@ -58,8 +58,8 @@ func get_path_to_cell(source_coord: Vector2i, target_coord: Vector2i,
 	var move_path: Array[Vector2i] = []
 
 	# Find the source/target IDs and keep track of whether or not the cells are occupied.
-	var source_id: = Gameboard.cell_to_index(source_coord)
-	var target_id: = Gameboard.cell_to_index(target_coord)
+	var source_id := Gameboard.cell_to_index(source_coord)
+	var target_id := Gameboard.cell_to_index(target_coord)
 
 	# The pathfinder has several flags to ignore cell occupancy. We'll need to track which occupants
 	# are temporarily ignored and then re-disable their pathfinder points once a path is found.
@@ -96,10 +96,10 @@ func get_path_to_cell(source_coord: Vector2i, target_coord: Vector2i,
 func get_path_cells_to_adjacent_cell(source_coord: Vector2i,
 		target_coord: Vector2i, occupancy_flags: int = 1) -> Array[Vector2i]:
 	var shortest_path: Array[Vector2i] = []
-	var shortest_path_length: = INF
+	var shortest_path_length := INF
 
 	for cell in Gameboard.get_adjacent_cells(target_coord):
-		var cell_path: = get_path_to_cell(source_coord, cell, occupancy_flags)
+		var cell_path := get_path_to_cell(source_coord, cell, occupancy_flags)
 		if not cell_path.is_empty() and cell_path.size() < shortest_path_length:
 			shortest_path_length = cell_path.size()
 			shortest_path = cell_path
@@ -109,11 +109,11 @@ func get_path_cells_to_adjacent_cell(source_coord: Vector2i,
 
 # Format the pathfinder so that it may be easily debugged with print.
 func _to_string() -> String:
-	var value: = "\nPathfinder:"
+	var value := "\nPathfinder:"
 	for index in get_point_ids():
-		var cell_header: = "\n%s - Id: %d;" % [str(Gameboard.index_to_cell(index)), index]
+		var cell_header := "\n%s - Id: %d;" % [str(Gameboard.index_to_cell(index)), index]
 
-		var is_disabled: = "\t\t\t"
+		var is_disabled := "\t\t\t"
 		if is_point_disabled(index):
 			is_disabled = " (disabled)\t"
 

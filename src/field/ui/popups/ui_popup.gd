@@ -13,7 +13,7 @@ enum States { HIDDEN, SHOWN, HIDING, SHOWING}
 # True if the popup should be shown or false if the popup should be hidden.
 # Note that this shows the TARGET state of the popup, so _is_shown may be false even while the
 # popup is appearing.
-var _is_shown: = false:
+var _is_shown := false:
 	set(value):
 		_is_shown = value
 		
@@ -39,10 +39,10 @@ var _is_shown: = false:
 			_state = States.HIDING
 
 # Track what is currently happening to the popup.
-var _state: = States.HIDDEN
+var _state := States.HIDDEN
 
-@onready var _anim: = $AnimationPlayer as AnimationPlayer
-@onready var _sprite: = $Sprite2D as Sprite2D
+@onready var _anim := $AnimationPlayer as AnimationPlayer
+@onready var _sprite := $Sprite2D as Sprite2D
 
 
 func _ready() -> void:

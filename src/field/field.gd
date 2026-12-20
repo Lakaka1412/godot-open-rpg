@@ -18,7 +18,7 @@ func _ready() -> void:
 	# Assign proper controllers to player gamepieces whenever they change.
 	Player.gamepiece_changed.connect(
 		func _on_player_gp_changed() -> void:
-			var new_gp: = Player.gamepiece
+			var new_gp := Player.gamepiece
 			Camera.gamepiece = new_gp
 	
 			# Free up any lingering controller(s).

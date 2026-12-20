@@ -15,7 +15,7 @@ signal selected(selected_cell: Vector2i)
 ## The cell currently highlighted by the cursor.
 ##
 ## [br][br]A focus of [constant Gameboard.INVALID_CELL] indicates that there is no highlight.
-var focus: = Gameboard.INVALID_CELL:
+var focus := Gameboard.INVALID_CELL:
 	set = set_focus
 
 
@@ -43,7 +43,7 @@ func set_focus(value: Vector2i) -> void:
 	if value == focus:
 		return
 	
-	var old_focus: = focus
+	var old_focus := focus
 	focus = value
 	
 	clear()
@@ -59,8 +59,8 @@ func set_focus(value: Vector2i) -> void:
 # Convert mouse/touch coordinates to a gameboard cell.
 func _get_cell_under_mouse() -> Vector2i:
 	# The mouse coordinates need to be corrected for any scale or position changes in the scene.
-	var mouse_position: = ((get_global_mouse_position()-global_position) / global_scale)
-	var cell_under_mouse: = Gameboard.pixel_to_cell(mouse_position)
+	var mouse_position := ((get_global_mouse_position()-global_position) / global_scale)
+	var cell_under_mouse := Gameboard.pixel_to_cell(mouse_position)
 	
 	if not Gameboard.pathfinder.has_cell(cell_under_mouse):
 		cell_under_mouse = Gameboard.INVALID_CELL

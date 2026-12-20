@@ -18,8 +18,8 @@ var battler: Battler:
 		battler.stats.health_changed.connect(
 			func _on_battler_health_changed(): _life.target_value = battler.stats.health)
 
-@onready var _energy: = $VBoxContainer/CenterContainer/EnergyBar as UIBattlerEnergyBar
-@onready var _life: = $VBoxContainer/LifeBar as UIBattlerLifeBar
+@onready var _energy := $VBoxContainer/CenterContainer/EnergyBar as UIBattlerEnergyBar
+@onready var _life := $VBoxContainer/LifeBar as UIBattlerLifeBar
 
 
 func _ready() -> void:

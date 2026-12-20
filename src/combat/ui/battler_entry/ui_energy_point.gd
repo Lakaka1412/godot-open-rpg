@@ -5,15 +5,15 @@ extends MarginContainer
 const SELECTED_OFFSET := Vector2(0.0, -6.0)
 
 ## The time required to move the point to or from [constant SELECTED_OFFSET].
-const SELECT_TIME: = 0.2
+const SELECT_TIME := 0.2
 
 ## The time required to fade in or out the filled point.
-const FADE_TIME: = 0.3
+const FADE_TIME := 0.3
 
 var _color_tween: Tween = null
 var _offset_tween: Tween = null
 
-@onready var _fill: = $EnergyPoint/Fill as TextureRect
+@onready var _fill := $EnergyPoint/Fill as TextureRect
 
 # We store the start modulate value of the `Fill` node because it's semi-transparent.
 # This way, we can animate the color from and to this value.

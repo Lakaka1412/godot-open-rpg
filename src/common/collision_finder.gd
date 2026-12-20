@@ -20,10 +20,10 @@ var _space_state: PhysicsDirectSpaceState2D
 
 
 func _init(space_state: PhysicsDirectSpaceState2D, search_radius: float, collision_mask: int, 
-		find_areas: = true) -> void:
+		find_areas: bool = true) -> void:
 	_space_state = space_state
 	
-	var query_shape: = CircleShape2D.new()
+	var query_shape := CircleShape2D.new()
 	query_shape.radius = search_radius
 	
 	query_parameters = PhysicsShapeQueryParameters2D.new()

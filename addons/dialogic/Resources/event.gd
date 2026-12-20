@@ -59,7 +59,7 @@ var event_color := Color("FBB13C"):
 			return DialogicUtil.get_color(dialogic_color_name)
 		return event_color
 ## If you are using the default color palette
-var dialogic_color_name: = ""
+var dialogic_color_name := ""
 ## To sort the buttons shown in the editor. Lower index is placed at the top of a category
 var event_sorting_index: int = 0
 ## If true the event will not have a button in the visual editor sidebar
@@ -533,7 +533,7 @@ func build_event_editor() -> void:
 ## @extra_info: 	Allows passing a lot more info to the field.
 ## 					What info can be passed is different for every field
 
-func add_header_label(text:String, condition:= "") -> void:
+func add_header_label(text:String, condition := "") -> void:
 	editor_list.append({
 		"name" 			: "something",
 		"type" 			:+ TYPE_STRING,
@@ -545,7 +545,7 @@ func add_header_label(text:String, condition:= "") -> void:
 		})
 
 
-func add_header_edit(variable:String, editor_type := ValueType.LABEL, extra_info:= {}, condition:= "") -> void:
+func add_header_edit(variable:String, editor_type := ValueType.LABEL, extra_info := {}, condition := "") -> void:
 	editor_list.append({
 		"name" 			: variable,
 		"type" 			: typeof(get(variable)),
@@ -559,7 +559,7 @@ func add_header_edit(variable:String, editor_type := ValueType.LABEL, extra_info
 		})
 
 
-func add_header_button(text:String, callable:Callable, tooltip:String, icon: Variant = null, condition:= "") -> void:
+func add_header_button(text:String, callable:Callable, tooltip:String, icon: Variant = null, condition := "") -> void:
 	editor_list.append({
 		"name"			: "Button",
 		"type" 			: TYPE_STRING,
@@ -571,7 +571,7 @@ func add_header_button(text:String, callable:Callable, tooltip:String, icon: Var
 	})
 
 
-func add_body_edit(variable:String, editor_type := ValueType.LABEL, extra_info:= {}, condition:= "") -> void:
+func add_body_edit(variable:String, editor_type := ValueType.LABEL, extra_info := {}, condition := "") -> void:
 	editor_list.append({
 		"name" 			: variable,
 		"type" 			: typeof(get(variable)),
@@ -585,7 +585,7 @@ func add_body_edit(variable:String, editor_type := ValueType.LABEL, extra_info:=
 		})
 
 
-func add_body_line_break(condition:= "") -> void:
+func add_body_line_break(condition := "") -> void:
 	editor_list.append({
 		"name" 		: "linebreak",
 		"type" 		: TYPE_BOOL,

@@ -26,7 +26,7 @@ signal hit_missed
 signal selection_toggled(value: bool)
 
 ## The name of the node group that will contain all combat Battlers.
-const GROUP: = "_COMBAT_BATTLER_GROUP"
+const GROUP := "_COMBAT_BATTLER_GROUP"
 
 ## A Battler must have [BattlerStats] to act and receive actions.
 @export var stats: BattlerStats = null
@@ -55,7 +55,7 @@ const GROUP: = "_COMBAT_BATTLER_GROUP"
 			# in a call to assert, but we want the following code to run in the editor and clean up
 			# dynamically if the user drops an incorrect PackedScene (i.e. not a BattlerAnim) into
 			# the battler_anim_scene slot.
-			var new_scene: = battler_anim_scene.instantiate()
+			var new_scene := battler_anim_scene.instantiate()
 			anim = new_scene as BattlerAnim
 			if not anim:
 				push_warning("Battler '%s' cannot accept '%s' as " % [name, new_scene.name],
@@ -65,7 +65,7 @@ const GROUP: = "_COMBAT_BATTLER_GROUP"
 				return
 
 			add_child(anim)
-			var facing: = BattlerAnim.Direction.LEFT if is_player else BattlerAnim.Direction.RIGHT
+			var facing := BattlerAnim.Direction.LEFT if is_player else BattlerAnim.Direction.RIGHT
 			anim.setup(self, facing)
 
 ## A CombatAI object that will determine the Battler's combat behaviour.
@@ -78,7 +78,7 @@ const GROUP: = "_COMBAT_BATTLER_GROUP"
 		if ai_scene != null:
 			# In the editor, check to make sure that the value set to ai_scene is actually a
 			# CombatAI bject.
-			var new_instance: = ai_scene.instantiate()
+			var new_instance := ai_scene.instantiate()
 			if Engine.is_editor_hint():
 				if new_instance is not CombatAI:
 					printerr("Cannot assign '%s' to Battler '%s'" % [new_instance.name, self.name] +
@@ -94,11 +94,11 @@ const GROUP: = "_COMBAT_BATTLER_GROUP"
 ## differentiate between player-controlled actors and AI-controlled ones.
 ## [/n][/n] Note that player Battlers may be controlled by an AI controller, but enemy Battlers may
 ## not be controlled by the player.
-@export var is_player: = false:
+@export var is_player := false:
 	set(value):
 		is_player = value
 		if anim:
-			var facing: = BattlerAnim.Direction.LEFT if is_player else BattlerAnim.Direction.RIGHT
+			var facing := BattlerAnim.Direction.LEFT if is_player else BattlerAnim.Direction.RIGHT
 			anim.direction = facing
 
 ## Reference to this Battler's child [CombatAI] node, if applicable.
@@ -162,12 +162,12 @@ func _ready() -> void:
 		
 		# Similarly, duplicate all actions since some may be shared across multiple Battlers and
 		# each needs to point to the action source (i.e. this Battler).
-		var battler_roster: = _get_roster()
+		var battler_roster := _get_roster()
 		assert(battler_roster != null, "%s is not a descendent of the BattlerRoster!" % name)
 		
 		var duplicate_actions: Array[BattlerAction] = []
 		for battler_action in actions:
-			var duplicate_action: = battler_action.duplicate()
+			var duplicate_action := battler_action.duplicate()
 			duplicate_action.source = self
 			duplicate_action.battler_roster = battler_roster
 			duplicate_actions.append(duplicate_action)
@@ -192,7 +192,7 @@ func take_hit(hit: BattlerHit) -> void:
 	if hit.is_successful():
 		# The raw hit damage is modified by this battler's elemental affinity and defense before
 		# being applied to its health.
-		var final_damage: = hit.calculate_damage(stats)
+		var final_damage := hit.calculate_damage(stats)
 		hit_received.emit(final_damage)
 		stats.health -= final_damage
 	else:
@@ -202,7 +202,7 @@ func take_hit(hit: BattlerHit) -> void:
 # Iteratively search this node's parents for the BattlerRoster. Battler's must be descendants of the
 # BattlerRoster. Used to setup this Battler's BattlerActions.
 func _get_roster() -> BattlerRoster:
-	var parent: = get_parent()
+	var parent := get_parent()
 	while parent != null:
 		if parent is BattlerRoster:
 			return parent as BattlerRoster
@@ -211,7 +211,7 @@ func _get_roster() -> BattlerRoster:
 
 
 func _to_string() -> String:
-	var msg: = "%s (Battler)" % name
+	var msg := "%s (Battler)" % name
 	if not is_active:
 		msg += " - INACTIVE"
 	elif cached_action == null:

@@ -3,8 +3,8 @@ extends InteractionTemplateConversation
 
 @export var controller: GamepieceController
 
-@onready var _adoring_fan: = get_parent() as Gamepiece
-@onready var _popup: = $InteractionPopup as InteractionPopup
+@onready var _adoring_fan := get_parent() as Gamepiece
+@onready var _popup := $InteractionPopup as InteractionPopup
 
 
 func _ready() -> void:
@@ -26,7 +26,7 @@ func _execute() -> void:
 
 
 func _on_initial_conversation_finished() -> void:
-	var source_cell: = Gameboard.pixel_to_cell(_adoring_fan.position)
+	var source_cell := Gameboard.pixel_to_cell(_adoring_fan.position)
 	
 	# Everything is paused at the moment, so activate the fan's controller so that he can move on a
 	# path during the cutscene.
@@ -41,6 +41,6 @@ func _on_initial_conversation_finished() -> void:
 func _on_dialogic_signal_event(_argument: String) -> void:
 	_popup.is_active = false
 	
-	var inventory: = Inventory.restore()
+	var inventory := Inventory.restore()
 	inventory.remove(Inventory.ItemTypes.COIN, 4)
 	inventory.add(Inventory.ItemTypes.BLUE_WAND)

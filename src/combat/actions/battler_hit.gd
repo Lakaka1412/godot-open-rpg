@@ -7,8 +7,8 @@ const MIN_DAMAGE := 1
 
 ## The raw damage of the hit, before the target's defense and elemental affinity are taken into
 ## account. Negative values heal the target instead of damaging it.
-var damage: = 0
-var hit_chance: = 100.0
+var damage := 0
+var hit_chance := 100.0
 ## The [enum Elements.Types] of the hit's source action. Used to determine elemental effectiveness
 ## against the target's [member BattlerStats.affinity].
 var element: Elements.Types = Elements.Types.NONE

@@ -15,10 +15,10 @@ class_name GamepieceAnimation extends Marker2D
 ## Name of the animation sequence used to reset animation properties to default.
 ## Note that this animation is only played for a single frame during animation
 ## transitions.
-const RESET_SEQUENCE_KEY: = "RESET"
+const RESET_SEQUENCE_KEY := "RESET"
 
 ## Mapping that pairs cardinal [constant Directions.Points] with a [String] suffix.
-const DIRECTION_SUFFIXES: = {
+const DIRECTION_SUFFIXES := {
 	Directions.Points.NORTH: "_n",
 	Directions.Points.EAST: "_e",
 	Directions.Points.SOUTH: "_s",
@@ -26,7 +26,7 @@ const DIRECTION_SUFFIXES: = {
 }
 
 ## The animation currently being played.
-var current_sequence_id: = "":
+var current_sequence_id := "":
 	set = play
 
 ## The direction faced by the gamepiece.
@@ -34,10 +34,10 @@ var current_sequence_id: = "":
 ## Animations may optionally be direction-based. Setting the direction will use
 ## directional animations if they are available; otherwise non-directional
 ## animations will be used.
-var direction: = Directions.Points.SOUTH:
+var direction := Directions.Points.SOUTH:
 	set = set_direction
 
-@onready var _anim: = $AnimationPlayer as AnimationPlayer
+@onready var _anim := $AnimationPlayer as AnimationPlayer
 
 
 ## Change the currently playing animation to a new value, if it exists.

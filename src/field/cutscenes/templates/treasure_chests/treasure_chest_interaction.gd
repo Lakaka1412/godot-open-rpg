@@ -7,10 +7,10 @@ extends Interaction
 @export var popup: InteractionPopup
 
 var item_type: Inventory.ItemTypes
-var amount: = 1
+var amount := 1
 
-var _is_open: = false
-var _item_received: = false:
+var _is_open := false
+var _item_received := false:
 	set(value):
 		_item_received = value
 		if _item_received:

@@ -10,7 +10,7 @@ class_name Pickup extends Trigger
 		
 		_sprite.texture = Inventory.get_item_icon(item_type)
 		
-@export var amount: = 1
+@export var amount := 1
 
 @onready var _anim: AnimationPlayer = $AnimationPlayer
 @onready var _sprite: Sprite2D = $Sprite2D

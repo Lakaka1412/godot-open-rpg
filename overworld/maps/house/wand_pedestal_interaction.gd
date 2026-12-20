@@ -5,7 +5,7 @@ class_name WandPedestalInteraction extends InteractionTemplateConversation
 ## The pedestal should only accept a subset of inventory items: a type of wand.
 ## We should also accept an option to pull a wand off the pedestal, which is the integer associate
 ## with an invalid item.
-const VALID_ITEMS: = [
+const VALID_ITEMS := [
 	Inventory.ItemTypes.RED_WAND,
 	Inventory.ItemTypes.BLUE_WAND,
 	Inventory.ItemTypes.GREEN_WAND,
@@ -14,7 +14,7 @@ const VALID_ITEMS: = [
 
 ## A list of ALL pedestals in the current scene that have the correct wand placed on them.
 ## The keys will be the pedestal itself, and the values whether or not a given pedestal is correct.
-static var _correct_pedestals: = {}
+static var _correct_pedestals := {}
 
 ## Link the obstacle's animation player to this object for when the puzzle is solved.
 @export var solved_animation: AnimationPlayer
@@ -23,15 +23,15 @@ static var _correct_pedestals: = {}
 @export var wand_placed_timeline: DialogicTimeline
 
 ## Specify which wand color this pedestal expects.
-@export_enum("Red", "Blue", "Green") var pedestal_requirement: = "Red"
+@export_enum("Red", "Blue", "Green") var pedestal_requirement := "Red"
 
 ## Keep track of the id of the item currently placed on the pedestal, from Inventory.ItemTypes enum.
-var current_item_id: = -1
+var current_item_id := -1
 
 ## Rename [InteractionTemplateConversation.timeline] to specify that it runs when no item is on
 ## the pedestal.
-@onready var unoccupied_timeline: = timeline
-@onready var _sprite: = $Sprite2D as Sprite2D
+@onready var unoccupied_timeline := timeline
+@onready var _sprite := $Sprite2D as Sprite2D
 
 
 func _ready() -> void:
@@ -48,7 +48,7 @@ func _ready() -> void:
 		#  player's inventory. They may be linked through the following signal/callback pair.
 		# Note that this will trigger multiple times, depending on how many pedestals exist. This is
 		# irrelevant, since it is merely setting the variable to the inventory's value.
-		var inventory: = Inventory.restore()
+		var inventory := Inventory.restore()
 		inventory.item_changed.connect(_on_inventory_item_changed.bind(inventory))
 
 
@@ -91,14 +91,14 @@ func _is_puzzle_solved() -> bool:
 # Argument is expected to be the key (item type) of the Inventory.ItemTypes enum.
 func _on_dialogic_signal_event(argument: String) -> void:
 	# Convert the argument into an item id, as defined by the Inventory.ItemTypes enum.
-	var item_id: = Inventory.ItemTypes.get(argument.to_upper(), -1) as int
+	var item_id := Inventory.ItemTypes.get(argument.to_upper(), -1) as int
 	if not item_id in VALID_ITEMS:
 		return
 	
 	# Convert the value specified by pedestal_requirement to an item id, as defined by the
 	# Inventory.ItemTypes enum.
-	var expected_wand: = pedestal_requirement.to_upper() + "_WAND"
-	var expected_wand_id: = Inventory.ItemTypes.get(expected_wand, -1) as int
+	var expected_wand := pedestal_requirement.to_upper() + "_WAND"
+	var expected_wand_id := Inventory.ItemTypes.get(expected_wand, -1) as int
 	
 	# The pedestals will track which item is on them via the item ID. This is the value of the
 	# Inventory.ItemTypes enum (which corresponds to the key, which is a string such as "Coin").

@@ -20,13 +20,13 @@ class_name UICombat extends Control
 @export var target_cursor_scene: PackedScene
 
 # UI elements - effects
-@onready var animation: = $AnimationPlayer as AnimationPlayer
-@onready var _effect_label_builder: = $EffectLabelBuilder as UIEffectLabelBuilder
+@onready var animation := $AnimationPlayer as AnimationPlayer
+@onready var _effect_label_builder := $EffectLabelBuilder as UIEffectLabelBuilder
 
 # UI elements - player menus
-@onready var _action_description: = $PlayerMenus/ActionDescription as UIActionDescription
-@onready var _action_menu_anchor: = $PlayerMenus/ActionMenuAnchor as Control
-@onready var _battler_list: = $PlayerMenus/PlayerBattlerList as UIPlayerBattlerList
+@onready var _action_description := $PlayerMenus/ActionDescription as UIActionDescription
+@onready var _action_menu_anchor := $PlayerMenus/ActionMenuAnchor as Control
+@onready var _battler_list := $PlayerMenus/PlayerBattlerList as UIPlayerBattlerList
 
 
 func _ready() -> void:

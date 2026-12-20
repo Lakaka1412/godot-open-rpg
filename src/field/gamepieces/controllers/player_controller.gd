@@ -4,7 +4,7 @@
 ## The controller responds to player input to handle movement and interaction.
 class_name PlayerController extends GamepieceController
 
-const GROUP: = "_PLAYER_CONTROLLER_GROUP"
+const GROUP := "_PLAYER_CONTROLLER_GROUP"
 
 # Keep track of a targeted interaction. Used to face & interact with the object at a path's end.
 # It is reset on cancelling the move path or continuing movement via arrows/gamepad directions.
@@ -16,16 +16,16 @@ var _active_trigger: Trigger = null
 # Also keep track of the most recently pressed move key (e.g. WASD keys). This makes keyboard input
 # feel more intuitive, since the gamepiece will move towards the most recently pressed key rather
 # than prefering an arbitrary axis.
-var _last_input_direction: = Vector2.ZERO
+var _last_input_direction := Vector2.ZERO
 
 # The "interaction searcher" area basically activates any Interactions, which means that they'll
 # respond to key/button input.
-@onready var _interaction_searcher: = $InteractionSearcher as Area2D
-@onready var _interaction_shape: = $InteractionSearcher/CollisionShape2D as CollisionShape2D
+@onready var _interaction_searcher := $InteractionSearcher as Area2D
+@onready var _interaction_shape := $InteractionSearcher/CollisionShape2D as CollisionShape2D
 
 # The player collision area activates Triggers whenever the player moves onto their collision
 # shape.
-@onready var _player_collision: = $PlayerCollision as Area2D
+@onready var _player_collision := $PlayerCollision as Area2D
 
 
 func _ready() -> void:
@@ -101,15 +101,15 @@ func move_along_path(value: Array[Vector2i]) -> void:
 
 func move_to_pressed_key(input_direction: Vector2) -> void:
 	if is_active:
-		var source_cell: = GamepieceRegistry.get_cell(_gamepiece)
-		var target_cell: = Vector2i.ZERO
+		var source_cell := GamepieceRegistry.get_cell(_gamepiece)
+		var target_cell := Vector2i.ZERO
 		
 		# Unless using 8-direction movement, one movement axis must be preferred. 
 		#	Default to the x-axis.
 		target_cell = source_cell + Vector2i(input_direction)
 		
 		# Try to get a path to destination (will fail if cell is occupied)
-		var new_move_path: = Gameboard.pathfinder.get_path_to_cell(source_cell, target_cell)
+		var new_move_path := Gameboard.pathfinder.get_path_to_cell(source_cell, target_cell)
 		
 		# Path is invalid. Bump animation?
 		if new_move_path.size() < 1:
@@ -132,7 +132,7 @@ func _on_cell_selected(cell: Vector2i) -> void:
 		await _gamepiece.arrived
 	
 	if is_active and not _gamepiece.is_moving():
-		var source_cell: = Gameboard.pixel_to_cell(_gamepiece.position)
+		var source_cell := Gameboard.pixel_to_cell(_gamepiece.position)
 		
 		# Don't move to the cell the focus is standing on.
 		if cell == source_cell:
@@ -152,8 +152,8 @@ func _on_cell_selected(cell: Vector2i) -> void:
 # then run the interaction.
 func _on_interaction_selected(interaction: Interaction) -> void:
 	if is_active and not _gamepiece.is_moving():
-		var source_cell: = Gameboard.pixel_to_cell(_gamepiece.position)
-		var target_cell: = Gameboard.pixel_to_cell(interaction.position)
+		var source_cell := Gameboard.pixel_to_cell(_gamepiece.position)
+		var target_cell := Gameboard.pixel_to_cell(interaction.position)
 		
 		if target_cell == source_cell:
 			return
@@ -189,7 +189,7 @@ func _on_gamepiece_arriving(excess_distance: float) -> void:
 		
 		# It may be that the player is holding the keys down. In that case, continue moving the
 		# gamepiece towards the pressed direction.
-		var input_direction: = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		var input_direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		if not input_direction.is_equal_approx(Vector2.ZERO):
 			move_to_pressed_key(_last_input_direction)
 
@@ -207,7 +207,7 @@ func _on_gamepiece_arrived() -> void:
 	# Otherwise, if there's an interaction queued, run the interaction.
 	elif _target_interaction:
 		# Face the selected interaction...
-		var direction_to_target: = _target_interaction.position - _gamepiece.position
+		var direction_to_target := _target_interaction.position - _gamepiece.position
 		_gamepiece.direction = Directions.vector_to_direction(direction_to_target)
 		
 		# ...and then execute the interaction.
@@ -217,6 +217,6 @@ func _on_gamepiece_arrived() -> void:
 	# No target, but check to see if the player is holding a key down and face in the direction of
 	# the last pressed key.
 	else:
-		var input_direction: = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		var input_direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		if not input_direction.is_equal_approx(Vector2.ZERO):
 			_gamepiece.direction = Directions.vector_to_direction(_last_input_direction)

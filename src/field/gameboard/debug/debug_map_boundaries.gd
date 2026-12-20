@@ -14,7 +14,7 @@ class_name DebugGameboardBoundaries extends Node2D
 		boundary_color = value
 		queue_redraw()
 
-@export_range(0.5, 5.0, 0.1, "or_greater") var line_width: = 2.0:
+@export_range(0.5, 5.0, 0.1, "or_greater") var line_width := 2.0:
 	set(value):
 		line_width = value
 		queue_redraw()
