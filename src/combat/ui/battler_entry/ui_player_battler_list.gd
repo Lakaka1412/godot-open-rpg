@@ -17,7 +17,7 @@ class_name UIPlayerBattlerList extends VBoxContainer
 		
 		# Create a UI entry for each battler in the party.
 		for battler in battlers:
-			var new_entry: = entry_scene.instantiate()
+			var new_entry := entry_scene.instantiate()
 			add_child(new_entry)
 			_entries.append(new_entry)
 			

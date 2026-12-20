@@ -4,7 +4,7 @@
 ## [UIActionMenu].
 class_name UIActionDescription extends MarginContainer
 
-@export var description: = "":
+@export var description := "":
 	set(value):
 		description = value
 		
@@ -17,7 +17,7 @@ class_name UIActionDescription extends MarginContainer
 		else:
 			show()
 
-@onready var _description_label: = $CenterContainer/MarginContainer/Description as Label
+@onready var _description_label := $CenterContainer/MarginContainer/Description as Label
 
 
 func _ready() -> void:

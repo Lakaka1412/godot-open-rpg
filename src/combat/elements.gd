@@ -16,7 +16,7 @@ const DISADVANTAGE_MULTIPLIER := 0.75
 ## Dictionary values are the elements against which the dictionary key is strong. The weak elements
 ## are stored as a list. An empty list indicates that the element has no advantage against others.
 ## The elemental cycle for the classic trio is: FIRE > ICE > LIGHTNING > FIRE.
-const ADVANTAGES: = {
+const ADVANTAGES := {
 	Types.NONE: [],
 	Types.BUG: [Types.BREAK],
 	Types.BREAK: [Types.NONE, Types.SEEK],

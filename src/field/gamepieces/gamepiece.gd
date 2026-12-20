@@ -40,7 +40,7 @@ signal direction_changed(new_direction: Directions.Points)
 
 		if animation_scene:
 			# Check to make sure that the supplied scene instantiates as a GamepieceAnimation.
-			var new_scene: = animation_scene.instantiate()
+			var new_scene := animation_scene.instantiate()
 			animation = new_scene as GamepieceAnimation
 			if not animation:
 				printerr("Gamepiece '%s' cannot accept '%s' as " % [name, new_scene.name],
@@ -55,7 +55,7 @@ signal direction_changed(new_direction: Directions.Points)
 ##
 ## Note that extremely high speeds (finish a long path in a single frame) will produce
 ## unexpected results.
-@export var move_speed: = 64.0
+@export var move_speed := 64.0
 
 ## The visual representation of the gamepiece, set automatically based on [member animation_scene].
 ## Usually the animation is only changed by the gamepiece itself, though the designer may want to
@@ -65,7 +65,7 @@ var animation: GamepieceAnimation = null
 ## The [code]direction[/code] is a unit vector that points where the gamepiece is 'looking'.
 ## In the event that the gamepiece is moving along a path, direction is updated automatically as
 ## long as the gamepiece continues to move.
-var direction: = Directions.Points.SOUTH:
+var direction := Directions.Points.SOUTH:
 	set(value):
 		if value != direction:
 			direction = value
@@ -78,7 +78,7 @@ var direction: = Directions.Points.SOUTH:
 
 ## The position at the centre of the cell currently occupied by the gamepiece. Note that this
 ## differs from the gamepiece's position while it is moving.
-var rest_position: = Vector2.ZERO
+var rest_position := Vector2.ZERO
 
 ## The position at the centre of the cell to which the gamepiece is currently moving (and which it
 ## currently occupies, as it moves towards it).
@@ -93,14 +93,14 @@ var destination: Vector2
 ##
 ## The [member RemoteTransform2D.remote_path] is reserved for the player camera, but other nodes
 ## may access the anchor's position directly.
-@onready var animation_transform: = $PathFollow2D/CameraAnchor as RemoteTransform2D
+@onready var animation_transform := $PathFollow2D/CameraAnchor as RemoteTransform2D
 
 # The following objects allow the gamepiece to appear to move smoothly around the gameboard.
 # Please note that the path is decoupled from the gamepiece's position (scale is set to match
 # the gamepiece in _ready(), however) in order to simplify path management. All path coordinates may
 # be provided in game-world coordinates and will remain relative to the origin even as the
 # gamepiece's position changes.
-@onready var follower: = $PathFollow2D as PathFollow2D
+@onready var follower := $PathFollow2D as PathFollow2D
 
 
 func _ready() -> void:
@@ -113,7 +113,7 @@ func _ready() -> void:
 			await Gameboard.properties_set
 
 		# Snap the gamepiece to the cell on which it is standing.
-		var cell: = Gameboard.get_cell_under_node(self)
+		var cell := Gameboard.get_cell_under_node(self)
 		position = Gameboard.cell_to_pixel(cell)
 
 		# Then register the gamepiece with the registry. Note that if a gamepiece already exists at
@@ -124,7 +124,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	# How far will the gamepiece move this frame?
-	var move_distance: = move_speed * delta
+	var move_distance := move_speed * delta
 
 	# We need to let others know that the gamepiece will arrive at the end of its path THIS frame.
 	# A controller may want to extend the path (for example, if a move key is held down or if
@@ -134,7 +134,7 @@ func _process(delta: float) -> void:
 	# movement.
 	# The excess travel distance allows us to know how much to extend the path by. A VERY fast
 	# gamepiece may jump a few cells at a time.
-	var excess_travel_distance: =  follower.progress + move_distance - curve.get_baked_length()
+	var excess_travel_distance :=  follower.progress + move_distance - curve.get_baked_length()
 	if excess_travel_distance >= 0.0:
 		arriving.emit(excess_travel_distance)
 

@@ -8,9 +8,9 @@ extends GamepieceController
 		path_to_follow = value
 		update_configuration_warnings()
 
-var _current_waypoint_index: = -1
-var _path_origin: = Vector2.ZERO
-var _start_cell: = Vector2i.ZERO
+var _current_waypoint_index := -1
+var _path_origin := Vector2.ZERO
+var _start_cell := Vector2i.ZERO
 
 # The Gamepiece will wait for the timer to elapse before starting on its path.
 # The timer will also trigger between iterations of the path. This means that after the gamepiece
@@ -97,10 +97,10 @@ func _find_move_path() -> bool:
 	# Create a looping path from the points specified by path_to_follow. Will fail if a path cannot
 	# be found between some of the path_to_follow's points.
 	for i in range(1, path_to_follow.get_point_count()):
-		var source: = Gameboard.pixel_to_cell(path_to_follow.get_point_position(i-1) + _path_origin)
-		var target: = Gameboard.pixel_to_cell(path_to_follow.get_point_position(i) + _path_origin)
+		var source := Gameboard.pixel_to_cell(path_to_follow.get_point_position(i-1) + _path_origin)
+		var target := Gameboard.pixel_to_cell(path_to_follow.get_point_position(i) + _path_origin)
 		
-		var path_segment: = Gameboard.pathfinder.get_path_to_cell(source, target,
+		var path_segment := Gameboard.pathfinder.get_path_to_cell(source, target,
 			Pathfinder.FLAG_ALLOW_SOURCE_OCCUPANT | Pathfinder.FLAG_ALLOW_TARGET_OCCUPANT)
 		if path_segment.is_empty():
 			#push_error("'%s' PathLoopAiController::_find_waypoints_from_line2D() error - " % name +
@@ -110,10 +110,10 @@ func _find_move_path() -> bool:
 		move_path.append_array(path_segment)
 	
 	# Finally, connect the ending and starting cells to complete the loop.
-	var last_pos: = path_to_follow.get_point_position(path_to_follow.get_point_count()-1) \
+	var last_pos := path_to_follow.get_point_position(path_to_follow.get_point_count()-1) \
 		+ _path_origin
-	var last_cell: = Gameboard.pixel_to_cell(last_pos)
-	var first_cell: = Gameboard.pixel_to_cell(path_to_follow.get_point_position(0) + _path_origin)
+	var last_cell := Gameboard.pixel_to_cell(last_pos)
+	var first_cell := Gameboard.pixel_to_cell(path_to_follow.get_point_position(0) + _path_origin)
 	
 	# If we've made it this far there must be a path between the first and last cell.
 	if last_cell != first_cell:
@@ -123,17 +123,17 @@ func _find_move_path() -> bool:
 
 
 func _get_next_waypoint_index() -> int:
-	var next_index: = _current_waypoint_index + 1
+	var next_index := _current_waypoint_index + 1
 	if next_index >= move_path.size():
 		next_index = 0
 	return next_index
 
 
 func _move_to_next_waypoint() -> float:
-	var distance_to_point: = 0.0
+	var distance_to_point := 0.0
 	
 	if is_active and not move_path.is_empty():
-		var next_index: = _get_next_waypoint_index()
+		var next_index := _get_next_waypoint_index()
 		
 		# If the next waypoint is blocked, restart the timer and try again later.
 		if Gameboard.pathfinder.can_move_to(move_path[next_index]):
@@ -163,7 +163,7 @@ func _on_gamepiece_arriving(excess_distance: float) -> void:
 					or not Gameboard.pathfinder.can_move_to(move_path[_get_next_waypoint_index()]):
 				return
 			
-			var distance_to_waypoint: = _move_to_next_waypoint()
+			var distance_to_waypoint := _move_to_next_waypoint()
 			excess_distance -= distance_to_waypoint
 
 
@@ -177,14 +177,14 @@ func _on_gamepiece_arriving(excess_distance: float) -> void:
 	#while _current_waypoint_index >= 0 and _current_waypoint_index < move_path.size() - 1 \
 			#and excess_distance > 0:
 		#_current_waypoint_index += 1
-		#var waypoint: = move_path[_current_waypoint_index]
+		#var waypoint := move_path[_current_waypoint_index]
 		#
 		## If the gamepiece cannot move to the next cell in the path, begin the timer and wait for
 		## the path to reopen.
 		#if not Gameboard.can_move_to(waypoint):
 			#return
 		#
-		#var distance_to_waypoint: = \
+		#var distance_to_waypoint := \
 			#_gamepiece.position.distance_to(Gameboard.cell_to_pixel(waypoint))
 		#
 		#_gamepiece.travel_to_cell(waypoint)

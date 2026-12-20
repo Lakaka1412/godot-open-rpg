@@ -9,11 +9,11 @@ signal extents_changed
 
 ## An invalid index is not found on the gameboard. Note that this requires positive 
 ## [member extents].
-const INVALID_INDEX: = -1
+const INVALID_INDEX := -1
 
 ## The extents of the playable area. This property is intended for editor use and should not change
 ## during gameplay, as that would change how [Pathfinder] indices are calculated.
-@export var extents: = Rect2i(0, 0, 10, 10):
+@export var extents := Rect2i(0, 0, 10, 10):
 	set(value):
 		extents = value
 		
@@ -24,13 +24,13 @@ const INVALID_INDEX: = -1
 
 ## The size of each grid cell. Usually analogous to a [member TileSet.tile_size] of a
 ## [GameboardLayer].
-@export var cell_size: = Vector2i(16, 16):
+@export var cell_size := Vector2i(16, 16):
 	set(value):
 		cell_size = value
 		half_cell_size = cell_size/2.0
 		cell_size_changed.emit()
 
-var half_cell_size: = cell_size / 2.0
+var half_cell_size := cell_size / 2.0
 
 
 func _to_string() -> String:

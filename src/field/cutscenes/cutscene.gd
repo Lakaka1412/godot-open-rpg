@@ -27,7 +27,7 @@
 class_name Cutscene extends Node2D
 
 # Indicates if a cutscene is currently running. [b]This member should not be set externally[/b].
-static var _is_cutscene_in_progress: = false:
+static var _is_cutscene_in_progress := false:
 	set(value):
 		if _is_cutscene_in_progress != value:
 			_is_cutscene_in_progress = value

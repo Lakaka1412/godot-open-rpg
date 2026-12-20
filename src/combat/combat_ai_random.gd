@@ -6,7 +6,7 @@ class_name CombatAI extends Node
 
 ## Defines the max number of loops that the controller will search for a valid action. If no valid
 ## action has been found after this number of iterations, the AI Battler will pass its turn.
-const ITERATION_MAX: = 60
+const ITERATION_MAX := 60
 
 
 ## This controller randomly chooses an action from the Battler's [member Battler.actions] and then
@@ -21,20 +21,20 @@ func select_action(source: Battler) -> void:
 	if not source.actions.is_empty():
 		while iteration_counter < ITERATION_MAX:
 			# Randomly choose an action.
-			var action_index: = randi() % source.actions.size()
+			var action_index := randi() % source.actions.size()
 			
-			var selected_action: = source.actions[action_index]
+			var selected_action := source.actions[action_index]
 			var action: BattlerAction = selected_action.duplicate()
 			action.battler_roster = selected_action.battler_roster
 			action.source = selected_action.source
 			
 			# Randomly choose a target.
-			var possible_targets: = action.get_possible_targets()
+			var possible_targets := action.get_possible_targets()
 			var targets: Array[Battler] = []
 			if action.targets_all():
 				targets = possible_targets
 			else:
-				var target_index: = randi() % possible_targets.size()
+				var target_index := randi() % possible_targets.size()
 				targets.append(possible_targets[target_index])
 			
 			# If there are valid targets, register the action and exit the search loop.

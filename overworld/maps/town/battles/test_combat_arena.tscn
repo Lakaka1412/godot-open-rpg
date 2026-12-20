@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://wivtmf75ic3f"]
+[gd_scene load_steps=21 format=3 uid="uid://wivtmf75ic3f"]
 
 [ext_resource type="PackedScene" uid="uid://b3ciqydkjnkkx" path="res://src/combat/combat_arena.tscn" id="1_etpkf"]
 [ext_resource type="Texture2D" uid="uid://w55nt3s833tb" path="res://combat/arenas/steppes.png" id="2_i30nm"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://cch8nxgex1edr" path="res://combat/battlers/squirrel/squirrel_anim.tscn" id="16_ve6h1"]
 [ext_resource type="Resource" path="res://combat/battlers/squirrel/fireball.tres" id="17_hoacau"]
 [ext_resource type="Resource" path="res://combat/battlers/bear/defend.tres" id="18_phongthu"]
+[ext_resource type="Resource" path="res://combat/battlers/tu_luc.tres" id="21_tuluc"]
 
 [node name="TestCombatArena" instance=ExtResource("1_etpkf")]
 music = ExtResource("2_vo8mp")
@@ -57,7 +58,7 @@ metadata/_edit_group_ = true
 position = Vector2(1370, 738)
 script = ExtResource("4_6ngh4")
 stats = ExtResource("5_id2tu")
-actions = Array[ExtResource("6_jjek5")]([ExtResource("11_r828q"), ExtResource("12_vputh"), ExtResource("18_phongthu")])
+actions = Array[ExtResource("6_jjek5")]([ExtResource("11_r828q"), ExtResource("12_vputh"), ExtResource("18_phongthu"), ExtResource("21_tuluc")])
 battler_anim_scene = ExtResource("10_ajkh0")
 is_player = true
 metadata/_edit_group_ = true
@@ -66,7 +67,7 @@ metadata/_edit_group_ = true
 position = Vector2(1243, 906)
 script = ExtResource("4_6ngh4")
 stats = ExtResource("13_ewpfg")
-actions = Array[ExtResource("6_jjek5")]([ExtResource("15_0lyjv"), ExtResource("16_okbe2"), ExtResource("17_hoacau")])
+actions = Array[ExtResource("6_jjek5")]([ExtResource("15_0lyjv"), ExtResource("16_okbe2"), ExtResource("17_hoacau"), ExtResource("21_tuluc")])
 battler_anim_scene = ExtResource("16_ve6h1")
 is_player = true
 metadata/_edit_group_ = true

@@ -9,7 +9,7 @@ enum ItemTypes { KEY, COIN, BOMB, RED_WAND, BLUE_WAND, GREEN_WAND }
 # spreadsheets, but whatever it is should probably integrate with the editor so that level designers
 # can easily pick from items from a dropdown list, or something similar.
 ## Icons associated with the [member ItemTypes].
-const ICONS: = {
+const ICONS := {
 	ItemTypes.KEY: preload("res://assets/items/key.atlastex"),
 	ItemTypes.COIN: preload("res://assets/items/coin.atlastex"),
 	ItemTypes.BOMB: preload("res://assets/items/bomb.atlastex"),
@@ -18,13 +18,13 @@ const ICONS: = {
 	ItemTypes.GREEN_WAND: preload("res://assets/items/wand_green.atlastex"),
 }
 
-const INVENTORY_PATH: = "user://inventory.tres"
+const INVENTORY_PATH := "user://inventory.tres"
 
 ## Emitted when the count of a given item type changes.
 signal item_changed(type: ItemTypes)
 
 # Keep track of what is in the inventory. Dictionary keys are an ItemType, values are the amount.
-@export var _items: = {}
+@export var _items := {}
 
 
 func _init() -> void:
@@ -45,16 +45,16 @@ static func restore() -> Inventory:
 	
 	# Either there is no inventory associated with this profile or the file itself could not be
 	# loaded. Either way, a new inventory resource must be created.
-	var new_inventory: = Inventory.new()
+	var new_inventory := Inventory.new()
 	new_inventory.save()
 	return new_inventory
 
 
 ## Increment the count of a given item by one, adding it to the inventory if it does not exist.
-func add(item_type: ItemTypes, amount: = 1) -> void:
+func add(item_type: ItemTypes, amount: int = 1) -> void:
 	# Note that adding negative numbers is possible. Prevent having a total of negative items.
 	# NPC: "You cannot have negative potatoes."
-	var old_amount: = _items.get(item_type, 0) as int
+	var old_amount := _items.get(item_type, 0) as int
 	_items[item_type] = maxi(old_amount+amount, 0)
 	
 	item_changed.emit(item_type)
@@ -63,7 +63,7 @@ func add(item_type: ItemTypes, amount: = 1) -> void:
 ## Decrement the count of a given item by one.
 ## The item will be removed entirely if there are none remaining. Removing an item that is not
 ## posessed will do nothing.
-func remove(item_type: ItemTypes, amount: = 1) -> void:
+func remove(item_type: ItemTypes, amount: int = 1) -> void:
 	add(item_type, -amount)
 
 

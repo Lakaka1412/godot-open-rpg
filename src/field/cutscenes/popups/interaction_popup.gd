@@ -9,7 +9,7 @@ class_name InteractionPopup extends UIPopup
 enum EmoteTypes { COMBAT, EMPTY, EXCLAMATION, QUESTION}
 
 ## The emote textures that may appear over a point of interest.
-const EMOTES: = {
+const EMOTES := {
 	EmoteTypes.COMBAT: preload("res://assets/gui/emotes/emote_combat.png"),
 	EmoteTypes.EMPTY: preload("res://assets/gui/emotes/emote__.png"),
 	EmoteTypes.EXCLAMATION: preload("res://assets/gui/emotes/emote_exclamations.png"),
@@ -17,7 +17,7 @@ const EMOTES: = {
 }
 
 ## The emote bubble that will be displayed when the character is nearby.
-@export var emote: = EmoteTypes.EMPTY:
+@export var emote := EmoteTypes.EMPTY:
 	set(value):
 		emote = value
 		
@@ -27,7 +27,7 @@ const EMOTES: = {
 		_sprite.texture = EMOTES.get(emote, EMOTES[EmoteTypes.EMPTY])
 
 ## How close the player must be to the emote before it will display.
-@export var radius: = 32:
+@export var radius := 32:
 	set(value):
 		radius = value
 		
@@ -38,7 +38,7 @@ const EMOTES: = {
 
 ## Is true if the InteractionPopup should respond to the player's presence. Otherwise, the popup
 ## will not be triggered.
-@export var is_active: = true:
+@export var is_active := true:
 	set(value):
 		is_active = value
 		
@@ -49,8 +49,8 @@ const EMOTES: = {
 			_area.monitoring = is_active
 			_collision_shape.disabled = !is_active
 
-@onready var _area: = $Area2D as Area2D
-@onready var _collision_shape: = $Area2D/CollisionShape2D as CollisionShape2D
+@onready var _area := $Area2D as Area2D
+@onready var _collision_shape := $Area2D/CollisionShape2D as CollisionShape2D
 
 
 func _ready() -> void:

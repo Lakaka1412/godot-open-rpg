@@ -2,9 +2,9 @@
 extends Gamepiece
 
 @export var item_type: Inventory.ItemTypes
-@export var amount: = 1
+@export var amount := 1
 
-@onready var interaction: = $Interaction as Interaction
+@onready var interaction := $Interaction as Interaction
 
 
 func _ready() -> void:

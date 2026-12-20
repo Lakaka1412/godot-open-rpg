@@ -14,16 +14,16 @@ signal finished
 
 ## The modulate color of the scene when it is to be invisible. Note that it is just
 ## [constant Color.WHITE] with a zero alpha channel.
-const CLEAR: = Color(1, 1, 1, 0)
+const CLEAR := Color(1, 1, 1, 0)
 
 ## The target modulate value of the scene when the transition covers the screen. Note that it is
 ## just [constant Color.WHITE].
 ## Consequently, the color of the screen transition may be set through the [member color] property.
-const COVERED: = Color.WHITE
+const COVERED := Color.WHITE
 
 var _tween: Tween
 
-@onready var _color_rect: = $ColorRect as ColorRect
+@onready var _color_rect := $ColorRect as ColorRect
 
 
 func _ready() -> void:
@@ -44,7 +44,7 @@ func _ready() -> void:
 
 ## Hide the ColorRect instantly, unless the duration argument is non-zero.
 ## This method is a coroutine that will finish once the screen has been cleared.
-func clear(duration: = 0.0) -> void:
+func clear(duration: float = 0.0) -> void:
 	if _tween:
 		_tween.kill()
 		_tween = null
@@ -62,7 +62,7 @@ func clear(duration: = 0.0) -> void:
 
 ## Cover the screen instantly, unless the duration argument is non-zero.
 ## This method is a coroutine that will finish once the screen has been covered.
-func cover(duration: = 0.0) -> void:
+func cover(duration: float = 0.0) -> void:
 	if _tween:
 		if _tween.is_running():
 			finished.emit()

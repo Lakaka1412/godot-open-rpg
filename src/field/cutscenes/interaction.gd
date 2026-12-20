@@ -16,7 +16,7 @@ class_name Interaction extends Cutscene
 
 ## An active [code]Interaction[/code] may be run, whereas one that is inactive may only be run
 ## directly through code via the [method Cutscene.run] method.
-@export var is_active: = true:
+@export var is_active := true:
 	set(value):
 		is_active = value
 		
@@ -32,9 +32,9 @@ class_name Interaction extends Cutscene
 			# Note that we only want to disable the collision shapes of objects that are actually
 			# connected to this Interaction.
 			for data in get_incoming_connections():
-				var callable: = data["callable"] as Callable
+				var callable := data["callable"] as Callable
 				if callable == _on_area_entered :
-					var connected_area: = data["signal"].get_object() as Area2D
+					var connected_area := data["signal"].get_object() as Area2D
 					if connected_area:
 						for node in connected_area.find_children("*", "CollisionShape2D"):
 							(node as CollisionShape2D).disabled = !is_active
@@ -44,7 +44,7 @@ class_name Interaction extends Cutscene
 # Track overlapping areas. Determining whether or not to run an event is not as simple as the
 # presence of overlapping areas, since factors such as gamestate and the existence of another
 # running events are relevant.
-var _overlapping_areas: = []
+var _overlapping_areas := []
 
 # A hidden Button control tells us when the player has clicked on the interaction. Note that only
 # the topmost button may be clicked.
@@ -71,11 +71,11 @@ func _ready():
 #  requires. If nothing is connected, issue a configuration warning.
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings: PackedStringArray = []
-	var has_area_entered_bindings: = false
-	var has_area_exited_bindings: = false
+	var has_area_entered_bindings := false
+	var has_area_exited_bindings := false
 	
 	for data in get_incoming_connections():
-		var callable: = data["callable"] as Callable
+		var callable := data["callable"] as Callable
 		if callable == _on_area_entered :
 			has_area_entered_bindings = true
 		elif callable == _on_area_exited:
@@ -111,7 +111,7 @@ func _on_input_paused(is_paused: bool) -> void:
 		# Note that we only want to check _on_area_entered, since _on_area_exited will clean up any
 		# lingering references once the Area2Ds are 'shut off' (i.e. not monitoring/monitorable).
 		if data["callable"] == _on_area_entered:
-			var connected_area: = data["signal"].get_object() as Area2D
+			var connected_area := data["signal"].get_object() as Area2D
 			if connected_area:
 				connected_area.monitoring = !is_paused
 				connected_area.monitorable = !is_paused

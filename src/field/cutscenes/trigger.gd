@@ -19,7 +19,7 @@ signal triggered(gamepiece: Gamepiece)
 
 ## An active [code]Trigger[/code] may be run, whereas one that is inactive may only be run
 ## directly through code via the [method Cutscene.run] method.
-@export var is_active: = true:
+@export var is_active := true:
 	set(value):
 		is_active = value
 		
@@ -33,9 +33,9 @@ signal triggered(gamepiece: Gamepiece)
 			# Note that we only want to disable the collision shapes of objects that are actually
 			# connected to this Interaction.
 			for data in get_incoming_connections():
-				var callable: = data["callable"] as Callable
+				var callable := data["callable"] as Callable
 				if callable == _on_area_entered :
-					var connected_area: = data["signal"].get_object() as Area2D
+					var connected_area := data["signal"].get_object() as Area2D
 					if connected_area:
 						for node in connected_area.find_children("*", "CollisionShape2D"):
 							(node as CollisionShape2D).disabled = !is_active
@@ -52,7 +52,7 @@ func _ready() -> void:
 # If nothing is connected, issue a configuration warning.
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings: PackedStringArray = []
-	var has_area_entered_bindings: = false
+	var has_area_entered_bindings := false
 	
 	for data in get_incoming_connections():
 		if data["callable"] == _on_area_entered:
@@ -71,7 +71,7 @@ func _on_input_paused(is_paused: bool) -> void:
 		# Note that we only want to check _on_area_entered, since _on_area_exited will clean up any
 		# lingering references once the Area2Ds are 'shut off' (i.e. not monitoring/monitorable).
 		if data["callable"] == _on_area_entered:
-			var connected_area: = data["signal"].get_object() as Area2D
+			var connected_area := data["signal"].get_object() as Area2D
 			if connected_area:
 				connected_area.monitoring = !is_paused
 				connected_area.monitorable = !is_paused
@@ -79,7 +79,7 @@ func _on_input_paused(is_paused: bool) -> void:
 
 # Register the colliding gamepiece and wait for it to finish moving before running the trigger.
 func _on_area_entered(area: Area2D) -> void:
-	var gamepiece: = area.owner as Gamepiece
+	var gamepiece := area.owner as Gamepiece
 	
 	# Check to make sure that the gamepiece is moving before connecting to its 'arriving'
 	# signal. This catches edge cases where the Trigger is unpaused while a colliding object
@@ -97,7 +97,7 @@ func _on_area_entered(area: Area2D) -> void:
 
 
 func _on_area_exited(area: Area2D) -> void:
-	var gamepiece: = area.owner as Gamepiece
+	var gamepiece := area.owner as Gamepiece
 	if gamepiece:
 		gamepiece_exited.emit(gamepiece)
 

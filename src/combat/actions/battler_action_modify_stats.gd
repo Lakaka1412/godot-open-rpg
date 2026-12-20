@@ -2,16 +2,16 @@
 # attack or temporarily raising defense.
 class_name StatsBattlerAction extends BattlerAction
 
-const JUMP_DISTANCE: = 250.0
+const JUMP_DISTANCE := 250.0
 
 ## The stats modified on each target. Each one receives [member added_value].
 @export var modified_stats: Array[String] = ["attack", "hit_chance"]
 ## The amount added to each of [member modified_stats].
-@export var added_value: = 10
+@export var added_value := 10
 ## If greater than zero, the modifiers expire after this many combat rounds.
-@export var duration_rounds: = 0
+@export var duration_rounds := 0
 ## Energy restored to each target after the modifiers are applied.
-@export var energy_restored: = 0
+@export var energy_restored := 0
 
 
 func execute() -> void:
@@ -20,9 +20,9 @@ func execute() -> void:
 	await source.get_tree().create_timer(0.1).timeout
 
 	# Animate a little jump from the source Battler to add some movement to the action.
-	var origin: = source.position
+	var origin := source.position
 
-	var tween: = source.create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	var tween := source.create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(source, "position", origin + Vector2(0, -JUMP_DISTANCE), 0.15)
 	await tween.finished
 	await source.get_tree().create_timer(0.1).timeout

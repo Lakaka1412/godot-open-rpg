@@ -40,15 +40,15 @@ func _on_viewport_resized() -> void:
 		return
 	
 	# Calculate tentative camera boundaries based on the gameboard.
-	var boundary_left: = gameboard_properties.extents.position.x * gameboard_properties.cell_size.x
-	var boundary_top: = gameboard_properties.extents.position.y * gameboard_properties.cell_size.y
-	var boundary_right: = gameboard_properties.extents.end.x * gameboard_properties.cell_size.x
-	var boundary_bottom: = gameboard_properties.extents.end.y * gameboard_properties.cell_size.y
+	var boundary_left := gameboard_properties.extents.position.x * gameboard_properties.cell_size.x
+	var boundary_top := gameboard_properties.extents.position.y * gameboard_properties.cell_size.y
+	var boundary_right := gameboard_properties.extents.end.x * gameboard_properties.cell_size.x
+	var boundary_bottom := gameboard_properties.extents.end.y * gameboard_properties.cell_size.y
 
 	# We'll also want the current viewport boundary sizes.
-	var vp_size: = get_viewport_rect().size / global_scale
-	var boundary_width: = boundary_right - boundary_left
-	var boundary_height: = boundary_bottom - boundary_top
+	var vp_size := get_viewport_rect().size / global_scale
+	var boundary_width := boundary_right - boundary_left
+	var boundary_height := boundary_bottom - boundary_top
 
 	# If the boundary size is less than the viewport size, the camera limits will be smaller than
 	# the camera dimensions (which does all kinds of crazy things in-game).

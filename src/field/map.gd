@@ -23,7 +23,7 @@ func _ready() -> void:
 		# Gamepieces may not overlap, and only the first gamepiece registered to a given cell will
 		# be kept.
 		#for gamepiece: Gamepiece in find_children("*", "Gamepiece"):
-			#var cell: = Gameboard.get_cell_under_node(gamepiece)
+			#var cell := Gameboard.get_cell_under_node(gamepiece)
 			#gamepiece.position = Gameboard.cell_to_pixel(cell)
 			#
 			#if GamepieceRegistry.register(gamepiece, cell) == false:

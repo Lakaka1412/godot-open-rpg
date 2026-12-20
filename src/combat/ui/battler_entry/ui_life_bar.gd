@@ -8,7 +8,7 @@ class_name UIBattlerLifeBar extends TextureProgressBar
 # bar in one second.
 @export var fill_rate := 0.5
 
-@export_range(0, 1.0) var danger_cutoff: = 0.2
+@export_range(0, 1.0) var danger_cutoff := 0.2
 
 # When this value changes, the bar smoothly animates towards it using a tween.
 # See the setter function below for the details.
@@ -32,7 +32,7 @@ var target_value := 0.0:
 					_bar_anim.play("danger")
 		)
 
-var is_highlighted: = false:
+var is_highlighted := false:
 	set(value):
 		is_highlighted = value
 		if is_highlighted:
@@ -42,10 +42,10 @@ var is_highlighted: = false:
 
 var _tween: Tween = null
 
-@onready var _bar_anim: = $BarAnimation as AnimationPlayer
-@onready var _name_label: = $MarginContainer/HBoxContainer/Name as Label
-@onready var _text_anim: = $MarginContainer/HBoxContainer/TextAnimation as AnimationPlayer
-@onready var _value_label: = $MarginContainer/HBoxContainer/Value as Label
+@onready var _bar_anim := $BarAnimation as AnimationPlayer
+@onready var _name_label := $MarginContainer/HBoxContainer/Name as Label
+@onready var _text_anim := $MarginContainer/HBoxContainer/TextAnimation as AnimationPlayer
+@onready var _value_label := $MarginContainer/HBoxContainer/Value as Label
 
 
 func _ready() -> void:

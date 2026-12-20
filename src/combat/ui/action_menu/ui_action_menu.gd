@@ -12,13 +12,13 @@ signal action_focused(action: BattlerAction)
 @export var entry_scene: PackedScene
 
 ## Determines whether or not the menu is visible and can be affected by player input.
-var is_active: = false:
+var is_active := false:
 	set(value):
 		is_active = value
 		visible = is_active
 		set_process_unhandled_input(is_active)
 
-@onready var _menu_cursor: = $MenuCursor as UIMenuCursor
+@onready var _menu_cursor := $MenuCursor as UIMenuCursor
 
 
 func _ready() -> void:
@@ -41,7 +41,7 @@ func setup(action_list: Array[BattlerAction]) -> void:
 		# Create a list of buttons allowing the player to select BattlerActions.
 		for action in action_list:
 			#var new_entry = _create_entry() as UIActionButton
-			var new_entry: = entry_scene.instantiate()
+			var new_entry := entry_scene.instantiate()
 			assert(new_entry is UIActionButton, "Entries to the UIActionMenu must be " +
 				"UIActionButtons! A non-UIActionButton entry_scene has been specified.")
 			add_child(new_entry)
@@ -95,7 +95,7 @@ func _on_entry_focused(entry: UIActionButton) -> void:
 
 # Override the base method to allow the player to select an action for the specified Battler.
 func _on_entry_pressed(entry: BaseButton) -> void:
-	var action_entry: = entry as UIActionButton
+	var action_entry := entry as UIActionButton
 	var selected_action: BattlerAction = action_entry.action
 	
 	# First of all, check to make sure that the action has valid targets. If it does

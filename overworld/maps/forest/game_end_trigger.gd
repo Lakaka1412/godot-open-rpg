@@ -6,7 +6,7 @@ extends Trigger
 
 var gamepiece: Gamepiece
 
-@onready var _timer: = $Timer as Timer
+@onready var _timer := $Timer as Timer
 
 
 func _execute() -> void:

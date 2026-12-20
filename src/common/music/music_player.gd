@@ -1,10 +1,10 @@
 class_name MusicPlayer extends Node
 
-@onready var _anim: = $AnimationPlayer as AnimationPlayer
-@onready var _track: = $AudioStreamPlayer as AudioStreamPlayer
+@onready var _anim := $AnimationPlayer as AnimationPlayer
+@onready var _track := $AudioStreamPlayer as AudioStreamPlayer
 
 
-func play(new_stream: AudioStream, time_in: = 0.0, time_out: = 0.0) -> void:
+func play(new_stream: AudioStream, time_in: float = 0.0, time_out: float = 0.0) -> void:
 	if new_stream == _track.stream:
 		return
 	
@@ -31,7 +31,7 @@ func play(new_stream: AudioStream, time_in: = 0.0, time_out: = 0.0) -> void:
 	_anim.speed_scale = 1.0
 
 
-func stop(time_out: = 0.0) -> void:
+func stop(time_out: float = 0.0) -> void:
 	if is_equal_approx(time_out, 0.0):
 		time_out = 0.005
 	

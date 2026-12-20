@@ -7,7 +7,7 @@ signal waypoint_changed(waypoint: Vector2i)
 
 ## An active controller will receive inputs (player or otherwise). An inactive controller does
 ## nothing. This is useful, for example, when toggling of gamepiece movement during cutscenes.
-var is_active: = false:
+var is_active := false:
 	set = set_is_active
 
 ## Keep track of a move path. The controller will check that the path is clear each time the 
@@ -71,7 +71,7 @@ func set_is_active(value: bool) -> void:
 # The method will do nothing if the controller is currently inactive.
 # Returns the distance (in pixels) to the next waypoint.
 func _move_to_next_waypoint() -> float:
-	var distance_to_point: = 0.0
+	var distance_to_point := 0.0
 	
 	if is_active:
 		if move_path.size() >= 1 and Gameboard.pathfinder.can_move_to(move_path[0]):
@@ -99,7 +99,7 @@ func _on_gamepiece_arriving(excess_distance: float) -> void:
 			if not Gameboard.pathfinder.can_move_to(move_path[0]):
 				return
 			
-			var distance_to_waypoint: = _move_to_next_waypoint()
+			var distance_to_waypoint := _move_to_next_waypoint()
 			excess_distance -= distance_to_waypoint
 
 

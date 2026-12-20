@@ -2,9 +2,9 @@
 class_name Door extends AreaTransition
 
 # A locked door will block movement by placing a dummy gamepiece on the cell occupied by the door.
-const GP_SCENE: = preload("res://src/field/gamepieces/gamepiece.tscn")
+const GP_SCENE := preload("res://src/field/gamepieces/gamepiece.tscn")
 
-@export var is_locked: = false:
+@export var is_locked := false:
 	set(value):
 		if value != is_locked:
 			is_locked = value
@@ -28,8 +28,8 @@ const GP_SCENE: = preload("res://src/field/gamepieces/gamepiece.tscn")
 # Note that this gamepiece has no animation, movement, etc. It exists to occupy a board cell.
 var _dummy_gp: Gamepiece = null
 
-@onready var _anim: = $AnimationPlayer as AnimationPlayer
-@onready var _closed_door: = $Area2D/ClosedDoor as Sprite2D
+@onready var _anim := $AnimationPlayer as AnimationPlayer
+@onready var _closed_door := $Area2D/ClosedDoor as Sprite2D
 
 
 func _ready() -> void:

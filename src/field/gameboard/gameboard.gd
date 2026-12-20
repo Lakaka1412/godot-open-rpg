@@ -20,9 +20,9 @@ signal pathfinder_changed(added_cells: Array[Vector2i], removed_cells: Array[Vec
 
 ## An invalid cell is not part of the gameboard. Note that this requires positive
 ## [member boundaries].
-const INVALID_CELL: = Vector2i(-1, -1)
+const INVALID_CELL := Vector2i(-1, -1)
 
-const INVALID_INDEX: = -1
+const INVALID_INDEX := -1
 
 ## Determines the [member GameboardProperties.extents] of the Gameboard, among other details.
 var properties: GameboardProperties = null:
@@ -70,7 +70,7 @@ func cell_to_index(cell_coordinates: Vector2i) -> int:
 ## return [constant INVALID_CELL].
 func index_to_cell(index: int) -> Vector2i:
 	@warning_ignore("integer_division")
-	var cell: = Vector2i(
+	var cell := Vector2i(
 		index % properties.extents.size.x + properties.extents.position.x,
 		index / properties.extents.size.x + properties.extents.position.y
 	)
@@ -112,8 +112,8 @@ func register_gameboard_layer(board_map: GameboardLayer) -> void:
 				blocked_cells: Array[Vector2i]):
 		if board_map.name == "DoorGameboardLayer":
 			print("Door layer ", cleared_cells, " ", blocked_cells)
-		var added_cells: = _add_cells_to_pathfinder(cleared_cells)
-		var removed_cells: = _remove_cells_from_pathfinder(blocked_cells)
+		var added_cells := _add_cells_to_pathfinder(cleared_cells)
+		var removed_cells := _remove_cells_from_pathfinder(blocked_cells)
 
 		_connect_new_pathfinder_cells(added_cells)
 		if not added_cells.is_empty() or not removed_cells.is_empty():
@@ -134,7 +134,7 @@ func _add_cells_to_pathfinder(cleared_cells: Array[Vector2i]) -> Dictionary[int,
 		# Note that cleared cells need to have all layers checked for a blocking tile.
 		if properties.extents.has_point(cell) and not pathfinder.has_cell(cell) \
 				and _is_cell_clear(cell):
-			var uid: = cell_to_index(cell)
+			var uid := cell_to_index(cell)
 			pathfinder.add_point(uid, cell)
 			added_cells[uid] = cell
 
@@ -166,7 +166,7 @@ func _connect_new_pathfinder_cells(added_cells: Dictionary[int, Vector2i]) -> vo
 	for uid in added_cells.keys():
 		if pathfinder.has_point(uid):
 			for neighbor in Gameboard.get_adjacent_cells(added_cells[uid]):
-				var neighbor_id: = Gameboard.cell_to_index(neighbor)
+				var neighbor_id := Gameboard.cell_to_index(neighbor)
 				if pathfinder.has_point(neighbor_id):
 					pathfinder.connect_points(uid, neighbor_id)
 
@@ -182,7 +182,7 @@ func _connect_new_pathfinder_cells(added_cells: Dictionary[int, Vector2i]) -> vo
 ## [method TileData.get_custom_data])
 func _is_cell_clear(coord: Vector2i) -> bool:
 	# Check to make sure that cell exists.
-	var cell_exists: = false
+	var cell_exists := false
 
 	for tilemap: GameboardLayer in get_tree().get_nodes_in_group(GameboardLayer.GROUP):
 		if tilemap and coord in tilemap.get_used_cells():

@@ -1,9 +1,9 @@
 # A sample [BattlerAction] implementation that simulates a direct melee hit.
 class_name HealBattlerAction extends BattlerAction
 
-const JUMP_DISTANCE: = 250.0
+const JUMP_DISTANCE := 250.0
 
-@export var heal_amount: = 50
+@export var heal_amount := 50
 
 
 func execute() -> void:
@@ -12,9 +12,9 @@ func execute() -> void:
 	await source.get_tree().create_timer(0.1).timeout
 
 	# Animate a little jump from the source Battler to add some movement to the action.
-	var origin: = source.position
+	var origin := source.position
 
-	var tween: = source.create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	var tween := source.create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(source, "position", origin + Vector2(0, -JUMP_DISTANCE), 0.15)
 	await tween.finished
 	await source.get_tree().create_timer(0.1).timeout
@@ -24,7 +24,7 @@ func execute() -> void:
 
 	# Wait for a short delay and then apply healing to the targets.
 	await source.get_tree().create_timer(0.1).timeout
-	var hit: = BattlerHit.new(-heal_amount, 100.0)
+	var hit := BattlerHit.new(-heal_amount, 100.0)
 	for target in cached_targets:
 		target.take_hit(hit)
 		
