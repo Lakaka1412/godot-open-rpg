@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_dv0tm")
-affinity = 0
+affinity = 5
 base_max_health = 50
 base_max_energy = 10
 base_attack = 10

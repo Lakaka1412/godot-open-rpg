@@ -31,7 +31,7 @@ func execute() -> void:
 	# projectile, waiting for impact.
 	await source.get_tree().create_timer(0.1).timeout
 	for target in cached_targets:
-		var hit: = BattlerHit.new(base_damage, hit_chance)
+		var hit: = BattlerHit.new(base_damage, hit_chance, element)
 		target.take_hit(hit)
 		await source.get_tree().create_timer(0.1).timeout
 	

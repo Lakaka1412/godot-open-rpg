@@ -10,6 +10,7 @@ name = "Hỏa Cầu"
 description = "Bắn một quả cầu lửa, gây sát thương lên toàn bộ kẻ địch."
 target_scope = 2
 targets_enemies = true
+element = 4
 energy_cost = 4
 hit_chance = 95.0
 base_damage = 55
