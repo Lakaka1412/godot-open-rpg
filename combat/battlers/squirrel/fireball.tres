@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RangedBattlerAction" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://do6i1t56x1km0" path="res://src/combat/actions/battler_action_projectile.gd" id="1_proj"]
+[ext_resource type="Texture2D" path="res://combat/battlers/squirrel/icon_fireball.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_proj")
+icon = ExtResource("2_icon")
+name = "Hỏa Cầu"
+description = "Bắn một quả cầu lửa, gây sát thương lên toàn bộ kẻ địch."
+target_scope = 2
+targets_enemies = true
+energy_cost = 0
+hit_chance = 95.0
+base_damage = 55
